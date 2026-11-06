@@ -10,7 +10,7 @@
 // - ouvert pendant que la liste se range (une seconde après une coche), il reste ouvert, et le retour
 //   le ferme toujours ;
 // - « Modifier ce voyage » ouvre l'assistant de modification, qui reste à l'écran ;
-// - menu ouvert, un appui sur la case d'un objet ferme le menu sans rien mettre dans le sac (décision R10) ;
+// - menu ouvert, un appui sur la case d'un objet ferme le menu sans rien mettre dans le baluchon (décision R10) ;
 //   témoins : menu fermé, le même appui et Entrée au clavier en mettent une pièce ;
 // - menu ouvert, un appui sur « Mes voyages » le ferme et mène à Mes voyages, qui reste à l'écran ;
 // - vigilance 5 : un nom de voyage long ne fait jamais défiler la page de côté, et le bouton reste sur
@@ -229,8 +229,8 @@ try {
     }
 
     // Décision R10 (relecture finale) : menu ouvert, l'appui sur la case d'un objet (à la souris comme au
-    // doigt) ferme le menu et ne fait rien d'autre : rien de plus dans le sac, ni à l'écran ni gardé.
-    // Témoins : le même appui, menu fermé, met une pièce dans le sac ; au clavier, Entrée sur la case aussi.
+    // doigt) ferme le menu et ne fait rien d'autre : rien de plus dans le baluchon, ni à l'écran ni gardé.
+    // Témoins : le même appui, menu fermé, met une pièce dans le baluchon ; au clavier, Entrée sur la case aussi.
     for (const geste of ['click', 'tap']) {
       const { contexte, page, erreurs } = await ouvrirVoyage(format);
       const CASE = '[data-action="case"][data-id="o-tsh"]';
@@ -254,7 +254,7 @@ try {
         id => JSON.parse(localStorage.getItem('baluchon-essai')).objetsDuVoyage.find(o => o.id === id).dansLeSac === 1,
         'o-tsh',
       );
-      juge.exige(temoin, `${format}, ${geste} sur une case menu fermé : rien dans le sac ${vu(await sac())}`);
+      juge.exige(temoin, `${format}, ${geste} sur une case menu fermé : rien dans le baluchon ${vu(await sac())}`);
       await page.focus(CASE);
       await page.keyboard.press('Enter');
       const clavier = await attendreQue(

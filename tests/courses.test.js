@@ -49,11 +49,11 @@ test('les pièces achetées restent entières entre 0 et la quantité', () => {
   assert.equal(bornerAchetes(o(), 2.7), 2);
 });
 
-test('un objet marqué mis en entier dans le sac compte comme acheté', () => {
+test('un objet marqué mis en entier dans le baluchon compte comme acheté', () => {
   assert.equal(achetesApresSac(o({ quantite: 2 }), 2), 2);
   assert.equal(achetesApresSac(o({ quantite: 2 }), 1), 0);
   assert.equal(achetesApresSac(o({ quantite: 2, aAcheter: false, achetes: 1 }), 2), 1);
-  // Ressortir du sac ne rend pas l'objet à acheter.
+  // Ressortir du baluchon ne rend pas l'objet à acheter.
   assert.equal(achetesApresSac(o({ quantite: 2, achetes: 2, dansLeSac: 2 }), 0), 2);
 });
 

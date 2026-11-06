@@ -2,9 +2,9 @@
 // états « fiche » et « confirmation »).
 // - appui sur la ligne Repas (6 / 16) : fiche modale « Repas », ligne du haut « Alimentation » (la catégorie
 //   seule depuis la phase 8 : le calcul vit sous « Quantité prévue »), sortie « 6 », « sur 16 », note visible ;
-// - « + » : 7 dans la fiche, « 7 / 16 » sur la ligne derrière, 7 enregistrées ; « Tout dans le sac » :
-//   16, « + » et « Tout dans le sac » désactivés ; « Vider » : confirmation « Les 16 pièces repartent
-//   hors du sac. », puis 0, « − » et « Vider » désactivés ; avec une seule pièce, « Vider » ne demande rien ;
+// - « + » : 7 dans la fiche, « 7 / 16 » sur la ligne derrière, 7 enregistrées ; « Tout dans le baluchon » :
+//   16, « + » et « Tout dans le baluchon » désactivés ; « Vider » : confirmation « Les 16 pièces repartent
+//   hors du baluchon. », puis 0, « − » et « Vider » désactivés ; avec une seule pièce, « Vider » ne demande rien ;
 // - panne d'enregistrement depuis la fiche : la fiche revient à ce qui est enregistré et le message
 //   se voit par-dessus la fiche ;
 // - Échap ferme et rend le focus à la ligne ; un appui sur le voile ferme ;
@@ -14,7 +14,7 @@
 //   la ferme pas, elle revient à sa place ;
 // - un objet sans note n'a pas de bloc « Note » ;
 // - quitter le voyage, fiche et confirmation ouvertes : Mes voyages s'affiche sans fenêtre ;
-// - focus à la fermeture quand la ligne n'est plus dessinée (horloge simulée) : « Tout dans le sac » sur
+// - focus à la fermeture quand la ligne n'est plus dessinée (horloge simulée) : « Tout dans le baluchon » sur
 //   Dentifrice, dernière pièce de Toilette, répit puis tampon passés (catégorie repliée), Échap : focus
 //   sur l'en-tête de Toilette ; sous le filtre, Café soluble complété puis masqué : focus sur une
 //   commande visible, jamais sur la page ; témoin : sans attendre, le focus revient à la ligne ;
@@ -182,7 +182,7 @@ try {
       const tout = await fiche(page);
       juge.exige(
         tout?.sortie === '16' && tout.desactives === 'plus,tout' && (await enregistre(page, 'o-rep', 16)),
-        `« Tout dans le sac » : ${JSON.stringify(tout)}`,
+        `« Tout dans le baluchon » : ${JSON.stringify(tout)}`,
       );
       // Un bouton désactivé ne fait rien (Playwright refuse d'appuyer sur un bouton aria-disabled : on force).
       await page.locator('dialog.fiche [data-fiche="plus"]').click({ force: true });

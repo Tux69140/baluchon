@@ -41,9 +41,9 @@ export function gestesDAjustement(ecran) {
   const { t, langue, stockage, app, signal } = ecran;
   const objetDe = id => ecran.contenu().objets.find(o => o.id === id);
 
-  // « Sortir … du sac ? », à la fermeture de la fiche qui a baissé la quantité prévue sous ce qui est déjà
-  // dans le sac (décisions du chef de projet, 2026-10-28 et 2026-10-29) : « Garder N » (la baisse annulée),
-  // « Plus tard » (les pièces de trop restent dans le sac, signalées par un « ! » : phase 10) ou « C'est
+  // « Sortir … du baluchon ? », à la fermeture de la fiche qui a baissé la quantité prévue sous ce qui est déjà
+  // dans le baluchon (décisions du chef de projet, 2026-10-28 et 2026-10-29) : « Garder N » (la baisse annulée),
+  // « Plus tard » (les pièces de trop restent dans le baluchon, signalées par un « ! » : phase 10) ou « C'est
   // fait » (elles sont sorties). Rend 'garder', 'plus-tard' ou 'fait' ; null si la question est fermée
   // sans réponse (la fiche reste ouverte).
   async function confirmerBaisse(id, quantite) {
@@ -125,7 +125,7 @@ export function gestesDAjustement(ecran) {
   }
 
   // La question avant de retirer : ce qui part avec l'objet (sa catégorie s'il est le dernier). Emballé, il
-  // a des pièces dans le sac : « C'est fait » (sorties, il part) ou « Plus tard » (il reste barré avec un
+  // a des pièces dans le baluchon : « C'est fait » (sorties, il part) ou « Plus tard » (il reste barré avec un
   // « ! » jusqu'à leur sortie : phase 10). Rend 'retirer', 'fait', 'plus-tard', ou autre chose pour garder.
   async function confirmerRetrait(objet) {
     const { categorie } = extraitDuRetrait(ecran.contenu(), objet.id);

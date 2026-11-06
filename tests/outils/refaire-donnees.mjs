@@ -95,7 +95,7 @@ export const objetDuVoyage = (id, categorieId, modeleId, nom, quantite, autres =
   modifieLe: 'avant',
   ...autres,
 });
-// Le voyage d'origine, tel que le stockage le relit, avec l'été passé dans le sac.
+// Le voyage d'origine, tel que le stockage le relit, avec l'été passé dans le baluchon.
 export const origine = (autres = {}) => ({
   voyage: {
     id: V,
@@ -122,7 +122,7 @@ export const origine = (autres = {}) => ({
     objetDuVoyage('ov-tshirts', 'cv-vet', 'o-tshirts', 'T-shirts', 8, { dansLeSac: 8 }),
     objetDuVoyage('ov-chaussures', 'cv-vet', 'o-chaussures', 'Chaussures de rando', 1, { dansLeSac: 1 }),
     objetDuVoyage('ov-chaussettes', 'cv-vet', 'o-chaussettes', 'Chaussettes', 3, { quantiteManuelle: true }),
-    // Retiré, fixé à la main, une pièce encore dans le sac : il attend sa sortie.
+    // Retiré, fixé à la main, une pièce encore dans le baluchon : il attend sa sortie.
     objetDuVoyage('ov-gourde', 'cv-vet', 'o-gourde', 'Gourde 1 L', 0, { quantiteManuelle: true, dansLeSac: 1 }),
     objetDuVoyage('ov-brosse', 'cv-toil', 'o-brosse', 'Brosse à dents', 2, { quantiteManuelle: true }),
     objetDuVoyage('ov-trousse', 'cv-toil', 'o-trousse', 'Trousse de secours', 1),

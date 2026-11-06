@@ -109,15 +109,10 @@ fn une_ligne_refusee_ne_change_rien() {
 fn deposer_ecrit_le_texte() {
     let dossier = crate::essais::Dossier::nouveau();
     assert_eq!(
-        deposer(
-            &dossier.chemin,
-            "baluchon-2026-11-01-10h00.json",
-            "{\"a\":1}"
-        ),
+        deposer(&dossier.chemin, "boucle-2026-11-01-10h00.json", "{\"a\":1}"),
         Ok("depose")
     );
-    let lu =
-        std::fs::read_to_string(dossier.chemin.join("baluchon-2026-11-01-10h00.json")).unwrap();
+    let lu = std::fs::read_to_string(dossier.chemin.join("boucle-2026-11-01-10h00.json")).unwrap();
     assert_eq!(lu, "{\"a\":1}");
 }
 

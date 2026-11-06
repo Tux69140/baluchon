@@ -1,5 +1,5 @@
 // La fiche d'un objet du voyage (docs/PRD.md, US-15, US-16, US-18, US-21 ; maquettes docs/maquettes/voyage/,
-// état « fiche », et docs/maquettes/ajuster/) : ce qui est dans le sac, réglé pièce par pièce, d'un coup
+// état « fiche », et docs/maquettes/ajuster/) : ce qui est dans le baluchon, réglé pièce par pièce, d'un coup
 // ou vidé, la note de l'objet, puis, sous un trait, « Ajuster cet objet » (la quantité prévue, « Renommer »)
 // et « Retirer du voyage » en rouge, au bas, comme « Supprimer » dans les fiches de la bibliothèque. La
 // ligne du haut ne dit que la catégorie : le calcul de la quantité, ou « fixée manuellement », vit sous
@@ -82,8 +82,8 @@ function vueFiche(t, objet) {
   });
 }
 
-// Le nombre de pièces dans le sac que donne chaque bouton du sac : − et « Vider » inactifs à 0, + et
-// « Tout dans le sac » au complet.
+// Le nombre de pièces dans le baluchon que donne chaque bouton du baluchon : − et « Vider » inactifs à 0, + et
+// « Tout dans le baluchon » au complet.
 const SAC = {
   moins: { valeur: objet => bornerDansLeSac(objet, objet.dansLeSac - 1), inactif: objet => objet.dansLeSac === 0 },
   plus: {
@@ -101,9 +101,9 @@ const QUANTITE = {
 const inactif = (quoi, objet) => (SAC[quoi] ?? QUANTITE[quoi])?.inactif(objet) ?? false;
 
 // Ouvre la fiche dans dans (l'écran du voyage, pour qu'elle parte avec lui). surChangement(valeur) : le
-// nouveau nombre de pièces dans le sac ; surQuantite(n, { plusTard }) : la quantité prévue voulue (plusTard :
-// les pièces de trop restent dans le sac) ; surBaisse(n) : à la fermeture, la question d'une quantité baissée
-// sous ce qui est dans le sac ('garder', 'plus-tard', 'fait' ; null : sans réponse, la fiche reste) ;
+// nouveau nombre de pièces dans le baluchon ; surQuantite(n, { plusTard }) : la quantité prévue voulue (plusTard :
+// les pièces de trop restent dans le baluchon) ; surBaisse(n) : à la fermeture, la question d'une quantité baissée
+// sous ce qui est dans le baluchon ('garder', 'plus-tard', 'fait' ; null : sans réponse, la fiche reste) ;
 // surFait() : « C'est fait », les pièces de trop sorties ; surGarder() : « Le garder dans le voyage » (phase
 // 10) ; surRenommer() ; surAAcheter() : l'interrupteur « À acheter » touché ;
 // surRetirer() : rend une promesse, tenue quand la question et l'écriture sont finies (d'ici là, « Retirer
@@ -135,7 +135,7 @@ export function ouvrirFiche({
   let actuel = objet;
   let sienne = categorie;
   let fermer = null;
-  // La quantité prévue baissée sous ce qui est dans le sac, pas encore écrite : la fiche la montre, et la
+  // La quantité prévue baissée sous ce qui est dans le baluchon, pas encore écrite : la fiche la montre, et la
   // question vient à sa fermeture (demande du chef de projet, 2026-10-29). null : rien en attente.
   let prevue = null;
   const montre = () =>
@@ -168,7 +168,7 @@ export function ouvrirFiche({
     peindreSortie(vu);
   }
 
-  // Des pièces de trop (phase 10) : le rappel, et « C'est fait » à la place de « Tout dans le sac » ; un
+  // Des pièces de trop (phase 10) : le rappel, et « C'est fait » à la place de « Tout dans le baluchon » ; un
   // objet retiré n'a plus rien à ajuster, seulement « Le garder dans le voyage » (src/styles/sortir.css).
   function peindreSortie(vu) {
     const n = piecesASortir(vu);
@@ -194,7 +194,7 @@ export function ouvrirFiche({
     peindre();
   }
 
-  // − ou + : sous ce qui est dans le sac, la quantité attend la fermeture ; sinon elle s'écrit aussitôt.
+  // − ou + : sous ce qui est dans le baluchon, la quantité attend la fermeture ; sinon elle s'écrit aussitôt.
   function changerQuantite(pas) {
     const voulue = montre().quantite + pas;
     if (voulue < actuel.dansLeSac) {

@@ -1,4 +1,4 @@
-# Traduire Baluchon
+# Traduire Bouclé
 
 Une langue de plus, c'est un fichier de plus : aucun code à écrire.
 

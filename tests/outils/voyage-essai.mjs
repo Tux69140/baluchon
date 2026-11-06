@@ -88,7 +88,7 @@ export const DONNEES = {
   ],
 };
 
-// Le même voyage avec d'autres pièces dans le sac : { 'o-rep': 0 }, ou une fonction de l'objet.
+// Le même voyage avec d'autres pièces dans le baluchon : { 'o-rep': 0 }, ou une fonction de l'objet.
 export function avecPieces(pieces) {
   const nombre = o => (typeof pieces === 'function' ? pieces(o) : (pieces[o.id] ?? o.dansLeSac));
   return { ...DONNEES, objetsDuVoyage: DONNEES.objetsDuVoyage.map(o => ({ ...o, dansLeSac: nombre(o) })) };

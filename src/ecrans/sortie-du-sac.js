@@ -1,4 +1,4 @@
-// Sortir du sac les pièces de trop (phase 10 ; décisions du chef de projet du 2026-10-29,
+// Sortir du baluchon les pièces de trop (phase 10 ; décisions du chef de projet du 2026-10-29,
 // docs/superpowers/specs/2026-10-29-phase-10-plans-changent-design.md ; maquette validée
 // docs/maquettes/plans-changent/) : la question posée après « Appliquer les changements », et ce que font
 // « C'est fait » et « Le garder dans le voyage ». Les
@@ -24,7 +24,7 @@ export function sortieAnnoncee(voyageId) {
   return objets;
 }
 
-// « Sortir N pièces du sac ? » pour tous les objets concernés à la fois, nommés avec leur nombre de pièces
+// « Sortir N pièces du baluchon ? » pour tous les objets concernés à la fois, nommés avec leur nombre de pièces
 // (objets : { nom, pieces, retire, categorie }). Rend 'fait', 'plus-tard', ou null (fermée sans réponse :
 // comme « Plus tard », rien ne sort).
 function demanderSortie({ t, langue, objets, signal }) {
@@ -56,7 +56,7 @@ export function gestesDeSortie(ecran, { retirerSansQuestion }) {
   const objetDe = id => ecran.contenu().objets.find(o => o.id === id);
 
   // « C'est fait » : le sac revient à la quantité prévue ; un objet retiré quitte le voyage (avec
-  // « Annuler »). Mis en entier dans le sac, un objet à acheter compte comme acheté (src/modele/courses.js).
+  // « Annuler »). Mis en entier dans le baluchon, un objet à acheter compte comme acheté (src/modele/courses.js).
   async function faire(ids) {
     const objets = ids.map(objetDe).filter(o => o && piecesASortir(o) > 0);
     for (const objet of objets.filter(o => !estRetire(o))) {
@@ -72,7 +72,7 @@ export function gestesDeSortie(ecran, { retirerSansQuestion }) {
   }
 
   // « Le garder dans le voyage » : un objet retiré reprend une quantité (src/modele/ajustements.js), ses
-  // pièces restent dans le sac.
+  // pièces restent dans le baluchon.
   function garder(id) {
     const objet = objetDe(id);
     if (!objet || !estRetire(objet)) return;

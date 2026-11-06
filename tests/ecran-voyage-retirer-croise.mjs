@@ -41,7 +41,7 @@ const sansErreurSimulee = ouvert =>
   ouvert.erreurs.splice(0, ouvert.erreurs.length, ...ouvert.erreurs.filter(e => !e.includes('Panne simulée')));
 const changerStockage = async (page, champs) => ecrireStockage(page, { ...(await lireStockage(page)), ...champs });
 
-// Retirer tout de suite : « Retirer » pour un objet sans pièce dans le sac ; pour un objet emballé, la
+// Retirer tout de suite : « Retirer » pour un objet sans pièce dans le baluchon ; pour un objet emballé, la
 // question propose « Plus tard » et « C’est fait » (phase 10), et c’est « C’est fait » qui le retire.
 async function repondreRetrait(page, options = {}) {
   const { boutons } = await lireQuestion(page);

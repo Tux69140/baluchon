@@ -1,5 +1,5 @@
 // Phase 10 (docs/superpowers/specs/2026-10-29-phase-10-plans-changent-design.md ; maquette validée
-// docs/maquettes/plans-changent/) : sortir du sac les pièces de trop, tout de suite ou plus tard.
+// docs/maquettes/plans-changent/) : sortir du baluchon les pièces de trop, tout de suite ou plus tard.
 // - un appui sur la case « ! » sort une pièce ; deux appuis rapides sur 2 pièces de trop en sortent 2,
 //   jamais sous la quantité prévue (Review Focus 1) ;
 // - la dernière pièce d'un objet retiré sortie, il quitte la liste avec « Annuler », qui le rend barré ;
@@ -82,7 +82,7 @@ try {
   const ouvert = await ouvrirVoyage(navigateur, serveur.url, { donnees: ESSAI });
   const { page } = ouvert;
 
-  // Deux appuis rapides sur T-shirts (8 prévus, 10 dans le sac) : deux pièces sorties, aucune question.
+  // Deux appuis rapides sur T-shirts (8 prévus, 10 dans le baluchon) : deux pièces sorties, aucune question.
   let cas = 'case « ! », deux appuis';
   await page.dblclick('#app .objet[data-id="o-tsh"] .case');
   await attendreQue(page, () => document.querySelector('#app .objet[data-id="o-tsh"]')?.dataset.etat === 'plein');
@@ -111,7 +111,7 @@ try {
   );
   await calme(page);
 
-  // La fiche de Pull (2 prévus, 3 dans le sac) : le rappel, puis « C'est fait ».
+  // La fiche de Pull (2 prévus, 3 dans le baluchon) : le rappel, puis « C'est fait ».
   cas = 'fiche à sortir';
   await ouvrirFiche(page, 'o-pul');
   const rappel = await page.evaluate(sel => {
@@ -150,7 +150,7 @@ try {
   await page.keyboard.press('Escape');
   await calme(page);
 
-  // Baisse à la main : Pantalons 4 → 3, 4 dans le sac. « Plus tard » : le « ! » ; puis Chaussettes 8 → 7 :
+  // Baisse à la main : Pantalons 4 → 3, 4 dans le baluchon. « Plus tard » : le « ! » ; puis Chaussettes 8 → 7 :
   // « Garder 8 » ne change rien, « C'est fait » sort la pièce.
   cas = 'baisse à la main';
   const b = fr.ajustement.baisse;
@@ -235,4 +235,4 @@ try {
   await navigateur.close();
   await serveur.fermer();
 }
-juge.conclure('Sortir du sac', 'case « ! », fiches, baisse et retrait alignés');
+juge.conclure('Sortir du baluchon', 'case « ! », fiches, baisse et retrait alignés');

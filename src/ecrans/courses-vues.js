@@ -1,6 +1,6 @@
 // Le HTML de l'écran Courses (src/ecrans/courses.js), d'après la maquette validée le 2026-10-29
 // (docs/maquettes/courses/) : le lien retour au voyage, le titre au chariot, le nombre d'objets à acheter,
-// une carte par catégorie (sans repli ni compteur) avec la case du sac qui compte les pièces achetées, ou
+// une carte par catégorie (sans repli ni compteur) avec la case du baluchon qui compte les pièces achetées, ou
 // l'un des deux écrans vides. Les colonnes du grand format ne tiennent qu'aux styles (courses.css).
 import { remplir } from '../i18n/traduction.js';
 import { estAAcheter, etatAchat, etatDesCourses } from '../modele/courses.js';

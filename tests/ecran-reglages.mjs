@@ -3,7 +3,7 @@
 // - Réglages montre Bibliothèque, Étiquettes, le bloc Thème (« Appareil » coché d'office) et le bloc
 //   Sauvegarde (« Aucune sauvegarde depuis cet appareil »).
 // - Toucher « Sombre » : la page passe en sombre aussitôt, le choix est coché et retenu.
-// - « Sauvegarder » à 18 h 40 : un fichier baluchon-2026-10-31-18h40.json déposé, lisible par
+// - « Sauvegarder » à 18 h 40 : un fichier boucle-2026-10-31-18h40.json déposé, lisible par
 //   lireSauvegarde ; bandeau du bas qui le nomme ; ligne « Dernière sauvegarde : 31 octobre 2026, 18 h 40 ».
 // - Un second appui dans la même minute : …-2.json, le premier intact.
 // - Accès aux fichiers refusé : la fenêtre « Accès aux fichiers refusé », rien de déposé, la date ne change pas.
@@ -47,7 +47,7 @@ const MAINTENANT = new Date('2026-10-31T18:40:00');
 const DATE = fr.dates.dateHeure
   .replace('{date}', '31 octobre 2026')
   .replace('{heure}', fr.dates.heure.replace('{h}', '18').replace('{min}', '40'));
-const FICHIER = 'baluchon-2026-10-31-18h40.json';
+const FICHIER = 'boucle-2026-10-31-18h40.json';
 const DONNEES = {
   toucheRetour: true,
   voyages: [

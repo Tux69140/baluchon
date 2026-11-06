@@ -80,7 +80,7 @@ function quitter(menu) {
 }
 
 // L'appui qui ferme le menu ouvert, ailleurs que sur le menu et son bouton : il ne fait rien d'autre (une
-// case touchée là ne met rien dans le sac ; décision R10 de la relecture finale de la phase 11), sauf sur
+// case touchée là ne met rien dans le baluchon ; décision R10 de la relecture finale de la phase 11), sauf sur
 // un lien (plus bas). Noté dès le contact : à son clic, le menu est déjà fermé.
 let appuiQuiFerme = false;
 addEventListener(

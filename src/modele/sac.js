@@ -2,19 +2,19 @@
 // gestes », US-15, US-16, US-17 et US-40). Chaque règle n'est écrite qu'ici.
 import { comparerNoms } from './tri.js';
 
-// Des pièces de trop dans le sac attendent que l'utilisateur confirme les avoir sorties : quantité
+// Des pièces de trop dans le baluchon attendent que l'utilisateur confirme les avoir sorties : quantité
 // baissée sous ce qui était emballé, ou objet retiré (quantité 0) avec des pièces dedans (décisions du
 // chef de projet, 2026-10-29, docs/superpowers/specs/2026-10-29-phase-10-plans-changent-design.md).
 export const piecesASortir = objet => Math.max(0, objet.dansLeSac - objet.quantite);
 
-// Un objet retiré du voyage n'y reste que le temps de sortir ses pièces du sac.
+// Un objet retiré du voyage n'y reste que le temps de sortir ses pièces du baluchon.
 export const estRetire = objet => objet.quantite === 0;
 
 // Complet (emballé) : exactement les pièces demandées. Une pièce de trop ne compte pas comme emballée :
 // tant qu'elle n'est pas sortie, ni la catégorie ni le sac ne sont bouclés.
 export const estComplet = objet => objet.dansLeSac === objet.quantite;
 
-// Des pièces comptées sur une quantité : celles du sac, ou celles achetées (src/modele/courses.js).
+// Des pièces comptées sur une quantité : celles du baluchon, ou celles achetées (src/modele/courses.js).
 export function etatDePieces(n, quantite) {
   if (n >= quantite) return 'plein';
   return n > 0 ? 'entame' : 'vide';

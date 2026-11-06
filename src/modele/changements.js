@@ -160,13 +160,13 @@ function etiquettesApres({ contenu, bibliotheque, choisies }, ids) {
 }
 
 // La ligne acceptée appliquée à son objet : null quand l'objet quitte le voyage sur-le-champ (retiré
-// sans pièce dans le sac). Une baisse garde le sac tel quel : l'excédent attend sa sortie.
+// sans pièce dans le baluchon). Une baisse garde le sac tel quel : l'excédent attend sa sortie.
 function objetApres(ligne, maintenant) {
   const { objet } = ligne;
   if (ligne.genre === 'sortie')
     return objet.dansLeSac > 0 ? { ...objet, quantite: 0, achetes: 0, modifieLe: maintenant } : null;
   const quantite = ligne.apres;
-  // Un objet qui revient, tout entier dans le sac, compte comme acheté (règle de la phase 9).
+  // Un objet qui revient, tout entier dans le baluchon, compte comme acheté (règle de la phase 9).
   const achetes =
     ligne.genre === 'retour'
       ? achetesApresSac({ ...objet, quantite }, objet.dansLeSac)
@@ -176,7 +176,7 @@ function objetApres(ligne, maintenant) {
 }
 
 // La modification à écrire en une fois (stockage.modifierVoyage), et les objets qui ont désormais des
-// pièces à sortir du sac (la question posée après l'application). `acceptes` : les clés des lignes à
+// pièces à sortir du baluchon (la question posée après l'application). `acceptes` : les clés des lignes à
 // appliquer ; pour une quantité fixée manuellement, présente veut dire « Recalculer ».
 export function appliquerChangements(entree, ids) {
   const { contenu, infos, changements, acceptes } = entree;

@@ -23,20 +23,20 @@ const fichier = (retouche = () => {}) => {
 const raison = texte => lireSauvegarde(texte).raison;
 
 test('le nom du fichier porte la date et l’heure locales', () => {
-  assert.equal(nomDeSauvegarde(new Date('2026-10-31T18:40:12')), 'baluchon-2026-10-31-18h40.json');
-  assert.equal(nomDeSauvegarde(new Date('2026-01-05T07:03')), 'baluchon-2026-01-05-07h03.json');
+  assert.equal(nomDeSauvegarde(new Date('2026-10-31T18:40:12')), 'boucle-2026-10-31-18h40.json');
+  assert.equal(nomDeSauvegarde(new Date('2026-01-05T07:03')), 'boucle-2026-01-05-07h03.json');
 });
 
 test('le nom du fichier prévoit le doublon et l’avant-restauration', () => {
   const d = new Date('2026-10-31T18:40:12');
-  assert.equal(nomDeSauvegarde(d, { numero: 2 }), 'baluchon-2026-10-31-18h40-2.json');
-  assert.equal(nomDeSauvegarde(d, { avantRestauration: true }), 'baluchon-avant-restauration-2026-10-31-18h40.json');
+  assert.equal(nomDeSauvegarde(d, { numero: 2 }), 'boucle-2026-10-31-18h40-2.json');
+  assert.equal(nomDeSauvegarde(d, { avantRestauration: true }), 'boucle-avant-restauration-2026-10-31-18h40.json');
 });
 
 test('un numéro de doublon de 1 ou de 0 ne met pas de suffixe', () => {
   const d = new Date('2026-10-31T18:40:12');
-  assert.equal(nomDeSauvegarde(d, { numero: 1 }), 'baluchon-2026-10-31-18h40.json');
-  assert.equal(nomDeSauvegarde(d, { numero: 0 }), 'baluchon-2026-10-31-18h40.json');
+  assert.equal(nomDeSauvegarde(d, { numero: 1 }), 'boucle-2026-10-31-18h40.json');
+  assert.equal(nomDeSauvegarde(d, { numero: 0 }), 'boucle-2026-10-31-18h40.json');
 });
 
 test('une sauvegarde construite est relue à l’identique', () => {
@@ -186,4 +186,9 @@ test('une version 2 sans « pour qui », ou avec un groupe inconnu, est abîmée
 test('une composition hors des bornes est abîmée', () => {
   assert.equal(raison(fichier(s => Object.assign(s.voyages[0].voyage, { femmes: 0, hommes: 0 }))), 'abime');
   assert.equal(raison(fichier(s => (s.voyages[0].voyage.enfants = 21))), 'abime');
+});
+
+// Les sauvegardes déjà faites gardent ce format : le changement de nom de l'appli ne doit pas les rendre illisibles.
+test('le format des sauvegardes ne change pas avec le nom de l’appli', () => {
+  assert.equal(FORMAT_SAUVEGARDE, 'baluchon-sauvegarde');
 });

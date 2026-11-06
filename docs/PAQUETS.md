@@ -1,4 +1,4 @@
-# Fabriquer et installer les paquets de Baluchon
+# Fabriquer et installer les paquets de Bouclé
 
 Ce document explique comment obtenir les fichiers à installer sur les appareils. Fabriquer et distribuer des paquets se fait seulement sur demande du chef de projet : aucune commande ci-dessous ne se lance de sa propre initiative.
 
@@ -12,19 +12,19 @@ Une seule commande fabrique tout ce qui se construit sur cet ordinateur :
 
 | Fichier | Pour quoi faire |
 | --- | --- |
-| `baluchon-V.apk` | Android récent (64 bits) : tablettes et téléphones actuels |
-| `baluchon-V-anciens-appareils.apk` | Android ancien (32 bits), par exemple la tablette SM-T550 |
-| `baluchon-V-amd64.deb` | Debian et dérivés |
-| `baluchon-V.x86_64.rpm` | Fedora et dérivés |
-| `baluchon-V-x86_64.AppImage` | Linux en un seul fichier, sans installation |
+| `boucle-V.apk` | Android récent (64 bits) : tablettes et téléphones actuels |
+| `boucle-V-anciens-appareils.apk` | Android ancien (32 bits), par exemple la tablette SM-T550 |
+| `boucle-V-amd64.deb` | Debian et dérivés |
+| `boucle-V.x86_64.rpm` | Fedora et dérivés |
+| `boucle-V-x86_64.AppImage` | Linux en un seul fichier, sans installation |
 
-Quel paquet Android prendre : toujours le normal (`baluchon-V.apk`) d'abord. Si Android refuse de l'installer, prendre celui des « anciens appareils ».
+Quel paquet Android prendre : toujours le normal (`boucle-V.apk`) d'abord. Si Android refuse de l'installer, prendre celui des « anciens appareils ».
 
 Au lancement, elle demande le mot de passe de la clé de signature, sans l'afficher (Ctrl-C abandonne). Elle refuse de démarrer tout de suite si la clé est introuvable ou si le mot de passe ne l'ouvre pas (voir plus bas). Elle demande ensuite un peu de temps : plusieurs constructions se suivent.
 
 ## Sous Windows : `pnpm paquets:windows`
 
-Le paquet Windows ne se fabrique que sous Windows. Il donne `baluchon-V-x64-setup.exe`, un installateur en français. Il n'est pas signé et ne demande aucun mot de passe. La commande refuse de fabriquer si la copie locale du projet est en retard sur GitHub : il faut donc que tout ce qui doit y figurer y soit déjà publié.
+Le paquet Windows ne se fabrique que sous Windows. Il donne `boucle-V-x64-setup.exe`, un installateur en français. Il n'est pas signé et ne demande aucun mot de passe. La commande refuse de fabriquer si la copie locale du projet est en retard sur GitHub : il faut donc que tout ce qui doit y figurer y soit déjà publié.
 
 Toutes les commandes ci-dessous se tapent dans PowerShell. Aucune n'a pu être essayée depuis l'ordinateur Debian : en cas d'arrêt, copier le message affiché.
 
@@ -120,10 +120,10 @@ Ces deux fichiers doivent être joints à l'entrée KeePass qui garde le mot de 
 
 ```bash
 Vérifier une signature :
-~/Android/Sdk/build-tools/36.0.0/apksigner verify --print-certs artifacts/baluchon-0.1.0.apk
+~/Android/Sdk/build-tools/36.0.0/apksigner verify --print-certs artifacts/boucle-0.1.0.apk
 ```
 
 ## Les essais de développement, à part des vraies données
 
-- `pnpm bureau` : ouvre sur l'ordinateur « Baluchon essai », avec ses propres données (dossier `~/.local/share/fr.biovibralyon.baluchon.essai/`). C'est la seule façon de lancer la version de développement sur l'ordinateur ; `pnpm tauri dev` refuse de démarrer, pour ne jamais toucher aux vraies données.
-- `pnpm android:essai` : fabrique « Baluchon essai », qui s'installe à côté de la vraie appli Android, sans l'écraser ni toucher à ses données.
+- `pnpm bureau` : ouvre sur l'ordinateur « Bouclé essai », avec ses propres données (dossier `~/.local/share/fr.biovibralyon.baluchon.essai/`). C'est la seule façon de lancer la version de développement sur l'ordinateur ; `pnpm tauri dev` refuse de démarrer, pour ne jamais toucher aux vraies données.
+- `pnpm android:essai` : fabrique « Bouclé essai », qui s'installe à côté de la vraie appli Android, sans l'écraser ni toucher à ses données.

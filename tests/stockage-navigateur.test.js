@@ -69,7 +69,7 @@ test('une panne simulée fait échouer la création sans rien écrire', async ()
   assert.deepEqual(await stockage.listerVoyages(), []);
 });
 
-test('régler les pièces dans le sac se relit, change la date et apparaît dans les états', async () => {
+test('régler les pièces dans le baluchon se relit, change la date et apparaît dans les états', async () => {
   const stockage = creerStockageNavigateur();
   await stockage.creerVoyage(contrat.voyage);
   await stockage.reglerDansLeSac('ov-repas', 6, 0, '2026-10-24T09:00:00.000Z');

@@ -77,10 +77,10 @@ export function verifierAchetes(achetes, quantite) {
 }
 
 // Même borne que la base (verifier_sac, src-tauri/src/ajustements.rs) : de 0 à la quantité prévue, ou
-// jusqu'à ce qui est déjà dans le sac quand des pièces de trop attendent leur sortie (phase 10).
+// jusqu'à ce qui est déjà dans le baluchon quand des pièces de trop attendent leur sortie (phase 10).
 export function verifierSac(objet, quantite, dansLeSac) {
   if (!Number.isInteger(dansLeSac) || dansLeSac < 0 || dansLeSac > Math.max(quantite, objet.dansLeSac))
-    throw new Error(`Pièces dans le sac hors bornes : ${dansLeSac}`);
+    throw new Error(`Pièces dans le baluchon hors bornes : ${dansLeSac}`);
 }
 
 // La base relit par rang puis par ordre de création ; le tri est stable, comme ORDER BY ordre, rowid.

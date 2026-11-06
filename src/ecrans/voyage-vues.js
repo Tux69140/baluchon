@@ -23,7 +23,7 @@ import mascotte from '../images/baluchon.svg';
 
 const compte = (t, { faits, total }) => remplir(t('voyage.compte'), { faits, total });
 
-// Une hauteur réservée (voyage.css) : le bandeau « Sac bouclé ! » prend la place de la jauge.
+// Une hauteur réservée (voyage.css) : le bandeau « Baluchon bouclé ! » prend la place de la jauge.
 // pose : le sac vient de boucler, le bandeau entre avec un rebond.
 function vueProgression(t, objets, { sacBoucle, pose }) {
   const avancement = progression(objets);
@@ -98,7 +98,7 @@ function compteOuTampon(t, { categorie, objets }, etat, { classes = CARTE, poses
   if (etat.bouclees.has(categorie.id))
     return `<span class="${classes.tampon}"${poses.has(categorie.id) ? ' data-pose' : ''}>${t('voyage.boucle')}</span>`;
   const leCompte = `<span class="${classes.compte}">${compte(t, progression(objets))}</span>`;
-  // Le « ! » devant le compte : des pièces attendent leur sortie du sac (phase 10) ; son nom dit combien
+  // Le « ! » devant le compte : des pièces attendent leur sortie du baluchon (phase 10) ; son nom dit combien
   // d'objets il signale. Une catégorie qui en a n'est jamais bouclée (src/modele/sac.js).
   const n = objets.filter(o => piecesASortir(o) > 0).length;
   if (!n) return leCompte;
@@ -144,7 +144,7 @@ function vueObjet({ t, langue }, objet, voyage, recent) {
   let achat = '';
   if (reste) achat = objet.achetes > 0 ? remplir(t('voyage.encoreAAcheter'), { n: reste }) : t('voyage.aAcheter');
   const pastille = achat && `<span class="pastille-achat">${iconeInterface('courses')}${achat}</span>`;
-  // Des pièces à sortir du sac (phase 10) : la pastille pleine, icône et mot.
+  // Des pièces à sortir du baluchon (phase 10) : la pastille pleine, icône et mot.
   const aSortir = piecesASortir(objet) ? pluriel(t, 'voyage.aSortir', piecesASortir(objet), langue) : '';
   const sortir = aSortir && `<span class="pastille-sortir">${iconeInterface('sortir')}${aSortir}</span>`;
   const mention = retire ? t('voyage.retire') : partage;

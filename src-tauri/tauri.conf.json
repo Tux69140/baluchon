@@ -1,6 +1,6 @@
 {
   "$schema": "https://schema.tauri.app/config/2",
-  "productName": "Baluchon",
+  "productName": "Bouclé",
   "mainBinaryName": "baluchon",
   "version": "../package.json",
   "identifier": "fr.biovibralyon.baluchon",
@@ -14,7 +14,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "Baluchon",
+        "title": "Bouclé",
         "width": 1280,
         "height": 800,
         "minWidth": 360,

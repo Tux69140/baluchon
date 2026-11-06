@@ -12,7 +12,7 @@ product
 Un couple francophone qui voyage à une fréquence variable (randonnée, camping, week-end en ville, vacances). Il prépare
 les deux sacs ensemble, surtout sur une tablette Samsung tenue en paysage comme en portrait, la veille ou l'avant-veille
 du départ ; il utilise aussi l'appli sur un ordinateur Debian et un téléphone. Il veut que l'appli retienne ses habitudes
-une fois pour toutes. Secondairement : toute personne qui installe Baluchon dans sa langue, et les contributeurs qui
+une fois pour toutes. Secondairement : toute personne qui installe Bouclé dans sa langue, et les contributeurs qui
 traduisent.
 
 ## Product Purpose
@@ -20,7 +20,7 @@ traduisent.
 Générer la liste des bagages d'un voyage depuis une bibliothèque de catégories et d'objets modèles entièrement
 configurable (étiquettes, quantités par jour, par nuit ou par personne), cocher ce qui est dans le sac et préparer les
 courses. Entièrement hors ligne, sans compte ni traceur. Réussite : le prochain voyage réel est préparé entièrement avec
-Baluchon, et BagPacker est désinstallé.
+Bouclé, et BagPacker est désinstallé.
 
 ## Brand Personality
 

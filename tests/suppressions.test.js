@@ -201,24 +201,24 @@ test('mêmes conséquences : rien de ce qui est emporté, perdu ou bloquant n’
   assert.equal(memesConsequences(de(sansCreme, chaud), de(bibliotheque, chaud)), false);
 });
 
-// Phase 11 : la question avant de supprimer un voyage chiffre sa liste et ce qui est déjà dans le sac.
-// Un objet compte dans le sac dès sa première pièce (pas les pièces) ; un objet retiré qui attend encore
-// d'être sorti du sac (quantité 0) ne fait plus partie de la liste, mais ses pièces sont dans le sac.
+// Phase 11 : la question avant de supprimer un voyage chiffre sa liste et ce qui est déjà dans le baluchon.
+// Un objet compte dans le baluchon dès sa première pièce (pas les pièces) ; un objet retiré qui attend encore
+// d'être sorti du baluchon (quantité 0) ne fait plus partie de la liste, mais ses pièces sont dans le baluchon.
 const objetDuVoyage = (i, quantite, dansLeSac) => ({ id: `o-${i}`, quantite, dansLeSac });
 
-test('un voyage de 87 objets dont 23 ont au moins une pièce dans le sac', () => {
+test('un voyage de 87 objets dont 23 ont au moins une pièce dans le baluchon', () => {
   const objets = Array.from({ length: 87 }, (_, i) => objetDuVoyage(i, 3, i < 23 ? 1 + (i % 3) : 0));
   assert.deepEqual(consequencesVoyage({ objets }), { objets: 87, dansLeSac: 23 });
 });
 
 // Décision R9 (relecture finale de la phase 11) : la liste du voyage montre encore l'objet retiré qui
-// attend sa sortie ; le total est celui de l'en-tête « Dans le sac x / N », et « dont » ne le dépasse jamais.
-test('un objet retiré en attente de sortie compte dans la liste et dans le sac', () => {
+// attend sa sortie ; le total est celui de l'en-tête « Dans le baluchon x / N », et « dont » ne le dépasse jamais.
+test('un objet retiré en attente de sortie compte dans la liste et dans le baluchon', () => {
   const objets = [objetDuVoyage(1, 2, 0), objetDuVoyage(2, 1, 1), objetDuVoyage(3, 0, 2)];
   assert.deepEqual(consequencesVoyage({ objets }), { objets: 3, dansLeSac: 2 });
 });
 
-test('« dont » ne dépasse jamais le total : un objet gardé, deux retirés encore dans le sac', () => {
+test('« dont » ne dépasse jamais le total : un objet gardé, deux retirés encore dans le baluchon', () => {
   const objets = [objetDuVoyage(1, 1, 0), objetDuVoyage(2, 0, 1), objetDuVoyage(3, 0, 2)];
   assert.deepEqual(consequencesVoyage({ objets }), { objets: 3, dansLeSac: 2 });
 });

@@ -1,7 +1,7 @@
 [package]
 name = "baluchon"
 version = "0.1.0"
-description = "Baluchon — listes de bagages, libre et hors ligne"
+description = "Bouclé — listes de bagages, libre et hors ligne"
 license = "GPL-3.0-or-later"
 edition = "2021"
 

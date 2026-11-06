@@ -65,7 +65,7 @@ pub struct ObjetDuVoyage {
     pub quantite_manuelle: bool,
     pub dans_le_sac: i64,
     pub a_acheter: bool,
-    // Les pièces achetées, de 0 à la quantité (phase 9), comptées comme celles du sac.
+    // Les pièces achetées, de 0 à la quantité (phase 9), comptées comme celles du baluchon.
     pub achetes: i64,
     pub note: String,
     pub modifie_le: String,
@@ -321,7 +321,7 @@ impl Base {
     }
 
     // Le sac reste dans ses bornes (verifier_sac : un excédent ne fait que décroître). Les pièces
-    // achetées s'écrivent avec : un objet à acheter mis en entier dans le sac compte comme acheté
+    // achetées s'écrivent avec : un objet à acheter mis en entier dans le baluchon compte comme acheté
     // (règle du modèle, src/modele/courses.js).
     pub fn regler_dans_le_sac(
         &self,

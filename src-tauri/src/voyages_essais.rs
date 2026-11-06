@@ -119,7 +119,7 @@ fn regler_dans_le_sac_est_relu_et_survit_a_la_fermeture() {
     assert_eq!(relu.objets[0].modifie_le, "2026-10-24T10:00:00.000Z");
 }
 
-// Mis en entier dans le sac, un objet à acheter compte comme acheté : les deux s'écrivent ensemble.
+// Mis en entier dans le baluchon, un objet à acheter compte comme acheté : les deux s'écrivent ensemble.
 #[test]
 fn regler_dans_le_sac_ecrit_aussi_les_pieces_achetees() {
     let (_dossier, base) = base_jetable();

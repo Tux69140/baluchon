@@ -1,6 +1,6 @@
 // Supprimer un voyage (phase 11, décision 10 ; docs/superpowers/specs/2026-10-30-phase-11-refaire-supprimer-design.md,
 // « Supprimer un voyage » ; maquette validée le 2026-10-30, docs/maquettes/refaire/), depuis le menu « ⋮ » du
-// voyage ou de sa carte. La question chiffre sa liste et ce qui est déjà dans le sac
+// voyage ou de sa carte. La question chiffre sa liste et ce qui est déjà dans le baluchon
 // (consequencesVoyage, src/modele/suppressions.js), « Garder » d'abord, « Supprimer » en rouge ; puis une
 // seule écriture, faite par le stockage, et le bandeau « Annuler » de 10 s de la phase 7
 // (src/ecrans/annulation.js), qui réécrit le voyage tel qu'il était relu juste avant la suppression.
@@ -13,8 +13,8 @@ import { demander } from './fenetre.js';
 import { pluriel } from './format.js';
 import { echapper } from './html.js';
 
-// « Sa liste de 87 objets, dont 23 déjà dans le sac, disparaîtra. … », en HTML : les nombres en gras ; la
-// mention du sac seulement s'il contient quelque chose.
+// « Sa liste de 87 objets, dont 23 déjà dans le baluchon, disparaîtra. … », en HTML : les nombres en gras ; la
+// mention du baluchon seulement s'il contient quelque chose.
 function texteQuestion(t, langue, { objets, dansLeSac }) {
   const gras = texte => `<b>${echapper(texte)}</b>`;
   const compte = gras(pluriel(t, 'ajustement.choix.objets', objets, langue));

@@ -5,7 +5,7 @@
 //   sur un objet non marqué ou tout acheté ; le nom de la ligne la reprend ;
 // - l'interrupteur « À acheter » de la fiche l'éteint (gardé à la relance) et la rallume ; rallumé sur un
 //   objet tout acheté, il repart de zéro ;
-// - un objet marqué mis en entier dans le sac compte comme acheté, et le vider ne le remet pas à acheter ;
+// - un objet marqué mis en entier dans le baluchon compte comme acheté, et le vider ne le remet pas à acheter ;
 // - une quantité augmentée sur un objet tout acheté le remet à acheter pour ce qui manque ;
 // - captures claire et sombre de la liste et de la fiche aux formats.
 import { mkdir } from 'node:fs/promises';

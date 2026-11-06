@@ -1,10 +1,10 @@
-// Écran d'un voyage (#/voyage/:id) : sa liste, où l'on compte pièce par pièce ce qui est dans le sac
+// Écran d'un voyage (#/voyage/:id) : sa liste, où l'on compte pièce par pièce ce qui est dans le baluchon
 // (docs/PRD.md, US-15, US-16, US-17, US-22 ; maquettes docs/maquettes/voyage/ et grand-ecran/). Une
 // colonne de cartes au téléphone ; dès 600 px de petit côté (tablettes, ordinateur), le voyage, le
 // menu des catégories et la liste de la choisie : en trois colonnes dès 1340 px de large, sinon les
 // catégories en tuiles et la liste dessous (le « repli »).
 // Ce fichier branche les gestes, les minuteries et le stockage ; le dessin est dans voyage-vues.js,
-// l'état d'affichage figé dans rangement.js, les règles du sac dans le modèle.
+// l'état d'affichage figé dans rangement.js, les règles du baluchon dans le modèle.
 //
 // Le déroulé d'une coche : l'objet change aussitôt à l'écran, sans que rien ne bouge ; l'écriture part
 // dans la file ; une seconde sans nouvel appui, la liste se range en glissant ; une catégorie qui vient
@@ -234,7 +234,7 @@ function ouvrirListe(app, donnees, contexte) {
   }
 
   // L'écran garde la même date que la base : « Annuler » un retrait réécrit l'objet tel qu'elle le gardait.
-  // Mis en entier dans le sac, un objet à acheter compte comme acheté (src/modele/courses.js).
+  // Mis en entier dans le baluchon, un objet à acheter compte comme acheté (src/modele/courses.js).
   function changer(id, dansLeSac) {
     const objet = contenu.objets.find(o => o.id === id);
     if (!objet) return;

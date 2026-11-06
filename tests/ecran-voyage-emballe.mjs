@@ -1,4 +1,4 @@
-// Un objet entièrement dans le sac n'est pas rayé (on croirait qu'il est supprimé) : sa case cochée et son nom
+// Un objet entièrement dans le baluchon n'est pas rayé (on croirait qu'il est supprimé) : sa case cochée et son nom
 // en gris doux disent qu'il est emballé (décision du chef de projet, 2026-10-29).
 import { chromium } from 'playwright';
 import { ouvrirVoyage, vu } from './outils/ajuster.mjs';

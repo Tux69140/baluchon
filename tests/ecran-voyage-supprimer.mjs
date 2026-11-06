@@ -5,7 +5,7 @@
 //   « Supprimer » ramène à Mes voyages, carte absente, bandeau « Voyage « … » supprimé » ; « Annuler » rend la
 //   carte à sa place, le focus sur son lien, et le voyage relu égal à celui d'avant (coches, achats,
 //   quantités fixées, objet retiré à sortir, écartés) ;
-// - depuis une carte : rien dans le sac, pas de « dont » ; « Supprimer » laisse sur Mes voyages, sans
+// - depuis une carte : rien dans le baluchon, pas de « dont » ; « Supprimer » laisse sur Mes voyages, sans
 //   changer le défilement, carte absente ; « Annuler » de même ;
 // - vigilance 2 : une panne de la suppression dit le message de panne habituel, le voyage reste, on reste
 //   sur l'écran ; une panne de « Annuler » le dit, le bandeau reste, un second appui réussit ;
@@ -46,7 +46,7 @@ const APPAREILS = { ...TOUS_FORMATS, ordinateur: { taille: { width: 1920, height
 const objets = n => remplir(fr.ajustement.choix.objets[n === 1 ? 'one' : 'other'], { n });
 
 // Le voyage d'essai, enrichi de ce qu'« Annuler » doit rendre à l'identique : des achats, une quantité
-// fixée à la main, un objet retiré dont une pièce attend d'être sortie du sac, des objets écartés ; et
+// fixée à la main, un objet retiré dont une pièce attend d'être sortie du baluchon, des objets écartés ; et
 // assez d'autres voyages pour que la liste défile au téléphone.
 const objetV1 = ESSAI.objetsDuVoyage.find(o => o.voyageId === 'v1');
 const DONNEES = {
@@ -83,7 +83,7 @@ const DONNEES = {
   ],
 };
 // v1 : 16 objets (le Parapluie retiré compris : la liste le montre encore, décision R9), dont 11 avec au
-// moins une pièce dans le sac (le Parapluie compris) ; v2 : 1 objet, rien dans le sac.
+// moins une pièce dans le baluchon (le Parapluie compris) ; v2 : 1 objet, rien dans le baluchon.
 const TEXTE_V1 = remplir(s.texteSac, { compte: objets(16), sac: remplir(s.dansLeSac, { n: 11 }) });
 const TEXTE_V2 = remplir(s.texte, { compte: objets(1) });
 
@@ -255,7 +255,7 @@ try {
       await fermer(cas, ouvert);
     }
 
-  // 2. Depuis une carte, défilement en cours : rien dans le sac, pas de « dont » ; on reste sur Mes voyages.
+  // 2. Depuis une carte, défilement en cours : rien dans le baluchon, pas de « dont » ; on reste sur Mes voyages.
   {
     const cas = 'depuis une carte';
     const ouvert = await ouvrirAccueil('telephone');

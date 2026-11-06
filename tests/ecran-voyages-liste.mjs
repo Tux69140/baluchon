@@ -9,7 +9,7 @@
 // - une adresse inconnue ramène à Mes voyages.
 // Témoin : avec seulement des voyages à venir, une seule rubrique s'affiche.
 // Phase 3 : la progression sur la carte des voyages en cours et à venir ayant des objets (« 1 / 3 dans
-// le sac », ou la pastille « Sac bouclé » avec son picto) ; rien sur un voyage passé ni sans objet ;
+// le sac », ou la pastille « Baluchon bouclé » avec son picto) ; rien sur un voyage passé ni sans objet ;
 // une panne de lecture des états garde la liste, sans jauges.
 // 3 formats × 2 thèmes : cibles de 44 px, pas de défilement de côté, rien sous les barres système.
 import { mkdir, readFile } from 'node:fs/promises';
@@ -124,7 +124,7 @@ try {
       );
       const p = await lireProgressions(page);
       juge.exige(
-        p.c1.texte === '1 / 3 dans le sac' && p.c1.jauge && !p.c1.pastille,
+        p.c1.texte === '1 / 3 dans le baluchon' && p.c1.jauge && !p.c1.pastille,
         `${cas} : en cours ${JSON.stringify(p.c1)}`,
       );
       juge.exige(

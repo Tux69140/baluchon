@@ -11,13 +11,15 @@ const PERSONNALISATIONS = [
   // Icônes produites par `pnpm icones` depuis src-tauri/icons/source/.
   { source: join('src-tauri', 'icons', 'android'), cible: join(PRINCIPAL, 'res') },
   { source: join('src-tauri', 'android', 'java'), cible: join(PRINCIPAL, 'java') },
+  // Nom de l'appli : « tauri android init » ne l'écrit qu'à la création du projet.
+  { source: join('src-tauri', 'android', 'main', 'res'), cible: join(PRINCIPAL, 'res') },
   // Nom de l'essai (identifiant « .essai », tauri.conf.json), installé à côté de la vraie appli.
   { source: join('src-tauri', 'android', 'debug', 'res'), cible: join(DEBUG, 'res') },
 ];
 
 const enClair = chemin => chemin.split(sep).join('/');
 
-// Le socle Android de Tauri tire Jackson 2.15, qui exige Android 8 depuis la 2.14 : Baluchon plantait
+// Le socle Android de Tauri tire Jackson 2.15, qui exige Android 8 depuis la 2.14 : Bouclé plantait
 // à l'ouverture sous Android 7 (java.lang.BootstrapMethodError introuvable, 24 octobre 2026), que le
 // projet déclare pourtant (minSdk 24). Le fichier de construction impose une version d'avant ce
 // relèvement, que le socle accepte.
@@ -30,7 +32,7 @@ const PIECES_JACKSON = [
   'com.fasterxml.jackson.datatype:jackson-datatype-json-org',
 ];
 const BLOC_JACKSON = [
-  '// Baluchon sur Android 7 : Jackson imposé (scripts/projet-android.mjs).',
+  '// Bouclé sur Android 7 : Jackson imposé (scripts/projet-android.mjs).',
   'configurations.all {',
   '    resolutionStrategy.force(',
   PIECES_JACKSON.map(piece => `        "${piece}:${JACKSON_ANDROID_7}"`).join(',\n'),
@@ -43,7 +45,7 @@ const BLOC_JACKSON = [
 // Android, s'il existe (scripts/paquets/fabriquer.mjs l'y dépose le temps de la construction). Sans lui,
 // le bloc ne fait rien. Seul le type « release » est signé ; l'essai garde la clé de débogage.
 const BLOC_SIGNATURE = [
-  '// Baluchon : signature de la version finale (scripts/projet-android.mjs).',
+  '// Bouclé : signature de la version finale (scripts/projet-android.mjs).',
   'val keystore = rootProject.file("keystore.properties")',
   'if (keystore.exists()) {',
   '    val cle = Properties().apply { keystore.inputStream().use { load(it) } }',

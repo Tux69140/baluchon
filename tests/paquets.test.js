@@ -43,12 +43,12 @@ test('une version mal formée ou trop grande est refusée', () => {
 });
 
 test('les noms des paquets', () => {
-  assert.equal(nomPaquet('0.1.0', 'android'), 'baluchon-0.1.0.apk');
-  assert.equal(nomPaquet('0.1.0', 'android-anciens'), 'baluchon-0.1.0-anciens-appareils.apk');
-  assert.equal(nomPaquet('0.1.0', 'deb'), 'baluchon-0.1.0-amd64.deb');
-  assert.equal(nomPaquet('0.1.0', 'rpm'), 'baluchon-0.1.0.x86_64.rpm');
-  assert.equal(nomPaquet('0.1.0', 'appimage'), 'baluchon-0.1.0-x86_64.AppImage');
-  assert.equal(nomPaquet('0.1.0', 'windows'), 'baluchon-0.1.0-x64-setup.exe');
+  assert.equal(nomPaquet('0.1.0', 'android'), 'boucle-0.1.0.apk');
+  assert.equal(nomPaquet('0.1.0', 'android-anciens'), 'boucle-0.1.0-anciens-appareils.apk');
+  assert.equal(nomPaquet('0.1.0', 'deb'), 'boucle-0.1.0-amd64.deb');
+  assert.equal(nomPaquet('0.1.0', 'rpm'), 'boucle-0.1.0.x86_64.rpm');
+  assert.equal(nomPaquet('0.1.0', 'appimage'), 'boucle-0.1.0-x86_64.AppImage');
+  assert.equal(nomPaquet('0.1.0', 'windows'), 'boucle-0.1.0-x64-setup.exe');
 });
 
 test('les cibles Android', () => {
@@ -177,11 +177,33 @@ test('outilsAppimage dit quoi faire quand le cache de Tauri est vide', async () 
   });
 });
 
+// Changement de nom du 6 novembre 2026 : deux applis « Baluchon » existaient déjà. L'identifiant reste, pour que les
+// appareils installés reçoivent la mise à jour et gardent leurs données.
+test('l’appli s’affiche sous le nom Bouclé et garde son identifiant', async () => {
+  const racine = new URL('..', import.meta.url);
+  const reglages = JSON.parse(await readFile(new URL('src-tauri/tauri.conf.json', racine), 'utf8'));
+  assert.equal(reglages.productName, 'Bouclé');
+  assert.equal(reglages.app.windows[0].title, 'Bouclé');
+  assert.equal(reglages.identifier, 'fr.biovibralyon.baluchon');
+});
+
+// Debian et rpm refusent l'accent dans le nom interne du paquet. Il reste « baluchon », ce qui permet aussi aux
+// installations existantes de se mettre à jour ; le menu du bureau affiche Bouclé.
+test('sous Linux, le paquet garde un nom interne sans accent et le menu affiche Bouclé', async () => {
+  const racine = new URL('..', import.meta.url);
+  const linux = JSON.parse(await readFile(new URL('src-tauri/tauri.linux.conf.json', racine), 'utf8'));
+  assert.match(linux.productName, /^[A-Za-z]+$/);
+  assert.equal(linux.productName.toLowerCase(), 'baluchon');
+  assert.equal(linux.bundle.linux.deb.desktopTemplate, linux.bundle.linux.rpm.desktopTemplate);
+  const lanceur = await readFile(new URL(`src-tauri/${linux.bundle.linux.deb.desktopTemplate}`, racine), 'utf8');
+  assert.match(lanceur, /^Name=Bouclé$/m);
+});
+
 test("l'essai d'ordinateur a son propre identifiant et pnpm bureau l'utilise", async () => {
   const racine = new URL('..', import.meta.url);
   const essai = JSON.parse(await readFile(new URL('src-tauri/tauri.essai.conf.json', racine), 'utf8'));
   assert.equal(essai.identifier, 'fr.biovibralyon.baluchon.essai');
-  assert.equal(essai.productName, 'Baluchon essai');
+  assert.equal(essai.productName, 'Bouclé essai');
   const paquet = JSON.parse(await readFile(new URL('package.json', racine), 'utf8'));
   assert.equal(paquet.scripts.bureau, 'tauri dev --config src-tauri/tauri.essai.conf.json');
 });

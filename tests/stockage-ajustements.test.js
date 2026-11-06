@@ -305,7 +305,7 @@ test('une panne simulée de retirerDuVoyage ne change rien', async () => {
   assert.deepEqual(await stockage.lireVoyage('v-vercors'), contrat.voyage);
 });
 
-// Phase 10 : une pièce de trop dans le sac attend sa sortie ; elle ne fait que décroître.
+// Phase 10 : une pièce de trop dans le baluchon attend sa sortie ; elle ne fait que décroître.
 test('régler la quantité garde un excédent déjà là, sans en créer', async () => {
   const stockage = await stockageAvecVoyage();
   await stockage.reglerQuantite('ov-tshirts', 2, 3, 0, MAINTENANT);

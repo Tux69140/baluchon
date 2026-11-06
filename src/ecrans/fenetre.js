@@ -298,7 +298,7 @@ function empilerSiTropLarges(pied) {
   };
 }
 
-// Avant un geste qui défait quelque chose (vider un objet du sac) : « Annuler » puis le bouton de
+// Avant un geste qui défait quelque chose (vider un objet du baluchon) : « Annuler » puis le bouton de
 // l'action. La promesse rend true si l'action est choisie, false pour « Annuler » ou Échap. Le focus
 // va d'abord à « Annuler », le geste sans perte.
 export async function confirmer({ t, titre, texte, action, signal }) {

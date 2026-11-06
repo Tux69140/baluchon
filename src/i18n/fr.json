@@ -1,26 +1,26 @@
 {
   "appli": {
-    "nom": "Baluchon"
+    "nom": "Bouclé"
   },
   "voyage": {
     "introuvableTitre": "Voyage introuvable",
     "introuvable": "Ce voyage est introuvable. Il a peut-être été supprimé.",
     "etiquettes": "Étiquettes du voyage",
-    "dansLeSac": "Dans le sac",
+    "dansLeSac": "Dans le baluchon",
     "compte": "{faits} / {total}",
-    "sacBoucle": "Sac bouclé !",
-    "toutEstDansLeSac": "Tout est dans le sac",
+    "sacBoucle": "Baluchon bouclé !",
+    "toutEstDansLeSac": "Tout est dans le baluchon",
     "boucle": "Bouclé !",
     "filtre": "Reste à emballer",
     "masques": {
-      "one": "{n} objet dans le sac, masqué",
-      "other": "{n} objets dans le sac, masqués"
+      "one": "{n} objet dans le baluchon, masqué",
+      "other": "{n} objets dans le baluchon, masqués"
     },
     "partage": "partagé",
     "categories": "Catégories",
     "categorieMasquee": {
-      "one": "Catégorie bouclée : son objet est dans le sac, masqué par le filtre.",
-      "other": "Catégorie bouclée : ses {n} objets sont dans le sac, masqués par le filtre."
+      "one": "Catégorie bouclée : son objet est dans le baluchon, masqué par le filtre.",
+      "other": "Catégorie bouclée : ses {n} objets sont dans le baluchon, masqués par le filtre."
     },
     "vide": {
       "titre": "Rien à emballer pour l’instant",
@@ -28,13 +28,13 @@
     },
     "erreurEnregistrement": "La coche n’a pas pu être enregistrée. Réessayez.",
     "case": {
-      "ajouter": "{nom} : {n} sur {total} dans le sac. Ajouter une pièce",
-      "cocher": "{nom} : pas encore dans le sac. Cocher",
-      "vider": "{nom} : dans le sac. Vider",
-      "decocher": "{nom} : dans le sac. Décocher",
+      "ajouter": "{nom} : {n} sur {total} dans le baluchon. Ajouter une pièce",
+      "cocher": "{nom} : pas encore dans le baluchon. Cocher",
+      "vider": "{nom} : dans le baluchon. Vider",
+      "decocher": "{nom} : dans le baluchon. Décocher",
       "sortir": {
-        "one": "{nom} : {n} pièce à sortir du sac. En sortir une",
-        "other": "{nom} : {n} pièces à sortir du sac. En sortir une"
+        "one": "{nom} : {n} pièce à sortir du baluchon. En sortir une",
+        "other": "{nom} : {n} pièces à sortir du baluchon. En sortir une"
       }
     },
     "ouvrirFiche": "{nom}, {quantite}. Ouvrir la fiche",
@@ -45,13 +45,13 @@
     "aAcheter": "à acheter",
     "encoreAAcheter": "encore {n} à acheter",
     "aSortir": {
-      "one": "{n} à sortir du sac",
-      "other": "{n} à sortir du sac"
+      "one": "{n} à sortir du baluchon",
+      "other": "{n} à sortir du baluchon"
     },
     "retire": "retiré du voyage",
     "marqueSortir": {
-      "one": "{n} objet avec des pièces à sortir du sac",
-      "other": "{n} objets avec des pièces à sortir du sac"
+      "one": "{n} objet avec des pièces à sortir du baluchon",
+      "other": "{n} objets avec des pièces à sortir du baluchon"
     },
     "erreurModification": "La modification n’a pas pu être enregistrée. Réessayez."
   },
@@ -82,22 +82,22 @@
       },
       "faites": {
         "titre": "Courses faites !",
-        "texte": "Tout ce qu’il fallait acheter est acheté. Il reste à le mettre dans le sac."
+        "texte": "Tout ce qu’il fallait acheter est acheté. Il reste à le mettre dans le baluchon."
       }
     },
     "retourVoyage": "Retour au voyage",
     "erreurEnregistrement": "L’achat n’a pas pu être enregistré. Réessayez."
   },
   "fiche": {
-    "dansLeSac": "Dans le sac",
+    "dansLeSac": "Dans le baluchon",
     "sur": "sur {total}",
     "moins": "Une pièce de moins",
     "plus": "Une pièce de plus",
-    "tout": "Tout dans le sac",
+    "tout": "Tout dans le baluchon",
     "vider": "Vider",
     "note": "Note",
     "confirmerTitre": "Vider « {nom} » ?",
-    "confirmerTexte": "Les {n} pièces repartent hors du sac.",
+    "confirmerTexte": "Les {n} pièces repartent hors du baluchon.",
     "ajuster": "Ajuster cet objet",
     "quantitePrevue": "Quantité prévue",
     "calculee": "calculée : {regle}",
@@ -152,8 +152,8 @@
   "voyages": {
     "titre": "Mes voyages",
     "nouveau": "Nouveau voyage",
-    "progression": "{faits} / {total} dans le sac",
-    "sacBoucle": "Sac bouclé",
+    "progression": "{faits} / {total} dans le baluchon",
+    "sacBoucle": "Baluchon bouclé",
     "rubriques": {
       "enCours": "En cours",
       "aVenir": "À venir",
@@ -171,7 +171,7 @@
     "details": "{periode} · {voyageurs}",
     "vide": {
       "titre": "Créez votre premier voyage",
-      "texte": "Dites où et quand vous partez : Baluchon prépare la liste de vos bagages."
+      "texte": "Dites où et quand vous partez : Bouclé prépare la liste de vos bagages."
     }
   },
   "dates": {
@@ -283,7 +283,7 @@
     }
   },
   "erreurs": {
-    "lecture": "Vos voyages n’ont pas pu être lus. Rien n’a été modifié ; fermez puis rouvrez Baluchon."
+    "lecture": "Vos voyages n’ont pas pu être lus. Rien n’a été modifié ; fermez puis rouvrez Bouclé."
   },
   "depart": {
     "groupes": {
@@ -906,12 +906,12 @@
   },
   "aPropos": {
     "titre": "À propos",
-    "nom": "Baluchon",
+    "nom": "Bouclé",
     "version": "Version {version}",
     "slogan": "Listes de bagages, libre et hors ligne.",
     "liens": "Sur le web",
     "bref": "Bon à savoir",
-    "decouvrir": { "titre": "Découvrir Baluchon" },
+    "decouvrir": { "titre": "Découvrir Bouclé" },
     "versions": { "titre": "Nouvelles versions" },
     "lienAria": "{titre}, {adresse}, {navigateur}",
     "navigateur": "ouvre le navigateur",
@@ -921,7 +921,7 @@
     },
     "horsLigne": {
       "titre": "Hors ligne, sans traceur",
-      "texte": "Vos voyages et votre bibliothèque restent sur cet appareil : Baluchon n’envoie rien, à personne."
+      "texte": "Vos voyages et votre bibliothèque restent sur cet appareil : Bouclé n’envoie rien, à personne."
     },
     "traduction": { "titre": "Traduction", "texte": "Texte original en français." },
     "credits": {
@@ -957,8 +957,8 @@
       "compris": "Compris",
       "autorisation": {
         "titre": "Accès aux fichiers refusé",
-        "texte": "Sans votre autorisation, Baluchon ne peut rien déposer dans Téléchargements : aucun fichier n’a été écrit.",
-        "comment": "Touchez de nouveau « Sauvegarder » et acceptez la demande d’Android. Si elle ne s’affiche plus : Paramètres d’Android, Applications, Baluchon, Autorisations, puis Stockage."
+        "texte": "Sans votre autorisation, Bouclé ne peut rien déposer dans Téléchargements : aucun fichier n’a été écrit.",
+        "comment": "Touchez de nouveau « Sauvegarder » et acceptez la demande d’Android. Si elle ne s’affiche plus : Paramètres d’Android, Applications, Bouclé, Autorisations, puis Stockage."
       },
       "restauration": {
         "titre": "Restaurer la sauvegarde du {date} ?",
@@ -972,11 +972,11 @@
         "refus": {
           "titre": "Restauration impossible",
           "abime": "Ce fichier est abîmé ou incomplet.",
-          "format": "Ce fichier n’est pas une sauvegarde de Baluchon.",
-          "version": "Cette sauvegarde vient d’une version plus récente de Baluchon. Mettez l’appli à jour pour la restaurer.",
+          "format": "Ce fichier n’est pas une sauvegarde de Bouclé.",
+          "version": "Cette sauvegarde vient d’une version plus récente de Bouclé. Mettez l’appli à jour pour la restaurer.",
           "rien": "Rien n’a été modifié."
         },
-        "autorisationComment": "Touchez de nouveau « Restaurer une sauvegarde… » et acceptez la demande d’Android. Si elle ne s’affiche plus : Paramètres d’Android, Applications, Baluchon, Autorisations, puis Stockage.",
+        "autorisationComment": "Touchez de nouveau « Restaurer une sauvegarde… » et acceptez la demande d’Android. Si elle ne s’affiche plus : Paramètres d’Android, Applications, Bouclé, Autorisations, puis Stockage.",
         "refusee": "Rien n’a été remplacé.",
         "panne": {
           "titre": "La restauration n’a pas abouti",
@@ -1616,12 +1616,12 @@
     },
     "baisse": {
       "titre": {
-        "one": "Sortir une pièce du sac ?",
-        "other": "Sortir {n} pièces du sac ?"
+        "one": "Sortir une pièce du baluchon ?",
+        "other": "Sortir {n} pièces du baluchon ?"
       },
       "texte": {
-        "one": "Les {compte} de « {nom} » sont déjà dans le sac. En prévoir {quantite} en sort une.",
-        "other": "Les {compte} de « {nom} » sont déjà dans le sac. En prévoir {quantite} en sort {n}."
+        "one": "Les {compte} de « {nom} » sont déjà dans le baluchon. En prévoir {quantite} en sort une.",
+        "other": "Les {compte} de « {nom} » sont déjà dans le baluchon. En prévoir {quantite} en sort {n}."
       },
       "garder": "Garder {n}",
       "suite": {
@@ -1633,8 +1633,8 @@
       "titre": "Retirer « {nom} » de ce voyage ?",
       "bibliotheque": "La bibliothèque ne change pas.",
       "sortir": {
-        "one": "Sa {compte} est dans le sac : sortez-la, puis touchez « C’est fait ». « Plus tard » : il reste barré dans la liste, avec un « ! », jusqu’à ce qu’elle soit sortie.",
-        "other": "Ses {compte} sont dans le sac : sortez-les, puis touchez « C’est fait ». « Plus tard » : il reste barré dans la liste, avec un « ! », jusqu’à ce qu’elles soient sorties."
+        "one": "Sa {compte} est dans le baluchon : sortez-la, puis touchez « C’est fait ». « Plus tard » : il reste barré dans la liste, avec un « ! », jusqu’à ce qu’elle soit sortie.",
+        "other": "Ses {compte} sont dans le baluchon : sortez-les, puis touchez « C’est fait ». « Plus tard » : il reste barré dans la liste, avec un « ! », jusqu’à ce qu’elles soient sorties."
       },
       "derniere": "C’est le dernier objet de « {categorie} » : la catégorie disparaît aussi de ce voyage.",
       "garder": "Garder",
@@ -1702,7 +1702,7 @@
     "plusTard": "Plus tard",
     "fait": "C’est fait",
     "garder": "Le garder dans le voyage",
-    "texte": "Ces pièces sont dans le sac, mais le voyage ne les prévoit plus. Sortez-les, puis touchez « C’est fait ».",
+    "texte": "Ces pièces sont dans le baluchon, mais le voyage ne les prévoit plus. Sortez-les, puis touchez « C’est fait ».",
     "suite": "« Plus tard » : elles restent signalées par un « ! » dans la liste, jusqu’à ce que vous les sortiez.",
     "ligne": {
       "one": "{n} pièce · {categorie}",
@@ -1716,7 +1716,7 @@
       "one": "Le voyage n’en prévoit plus que {prevus}. Sortez-en une, puis touchez « C’est fait ».",
       "other": "Le voyage n’en prévoit plus que {prevus}. Sortez-en {n}, puis touchez « C’est fait »."
     },
-    "rappelRetire": "Retiré du voyage. Sortez-le du sac, puis touchez « C’est fait »."
+    "rappelRetire": "Retiré du voyage. Sortez-le du baluchon, puis touchez « C’est fait »."
   },
   "menuVoyage": {
     "actions": "Actions du voyage « {nom} »",
@@ -1749,7 +1749,7 @@
     "titre": "Supprimer le voyage « {nom} » ?",
     "texte": "Sa liste de {compte} disparaîtra. La bibliothèque n’est pas touchée.",
     "texteSac": "Sa liste de {compte}, dont {sac}, disparaîtra. La bibliothèque n’est pas touchée.",
-    "dansLeSac": "{n} déjà dans le sac"
+    "dansLeSac": "{n} déjà dans le baluchon"
   },
   "modifierVoyage": {
     "titre": "Modifier le voyage",
@@ -1790,7 +1790,7 @@
     },
     "ligne": {
       "encoreAMettre": "encore {n} à mettre",
-      "toutDansLeSac": "déjà tout dans le sac",
+      "toutDansLeSac": "déjà tout dans le baluchon",
       "resteA": "reste à {n}",
       "nouveauPour": "nouveau · pour « {etiquette} »",
       "nouveauPourGroupe": "nouveau · pour {groupe}",

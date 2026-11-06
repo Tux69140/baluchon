@@ -1,10 +1,10 @@
 // Le projet Android est recréé par « tauri android init » (src-tauri/gen/, hors git) : nos retouches
 // vivent donc dans nos sources et y sont recopiées avant chaque construction. La garde compare le
 // projet Android à nos sources et refuse la construction au moindre écart.
-// - L'icône est celle de Baluchon, jamais celle de Tauri (recette du 6 octobre 2026).
+// - L'icône est celle de Bouclé, jamais celle de Tauri (recette du 6 octobre 2026).
 // - L'activité principale recolore l'heure et la batterie quand le thème de l'appareil change
 //   pendant que l'appli est ouverte (recette du 6 octobre 2026 : elles restaient sombres sur fond sombre).
-// - Le socle Android de Tauri tire Jackson 2.15, qui exige Android 8 : Baluchon plantait à l'ouverture
+// - Le socle Android de Tauri tire Jackson 2.15, qui exige Android 8 : Bouclé plantait à l'ouverture
 //   sur un téléphone Android 7.1 (java.lang.BootstrapMethodError introuvable, 24 octobre 2026). Le
 //   projet impose une version d'avant ce relèvement.
 import { test } from 'node:test';
@@ -29,6 +29,7 @@ async function avecProjet(fichiers, travail) {
 
 const NOS_ICONES = 'src-tauri/icons/android';
 const NOS_ESSAI = 'src-tauri/android/debug/res';
+const NOS_TEXTES = 'src-tauri/android/main/res';
 const NOTRE_JAVA = 'src-tauri/android/java';
 const GEN = 'src-tauri/gen/android/app/src/main';
 const ACTIVITE = 'fr/biovibralyon/baluchon/MainActivity.kt';
@@ -46,6 +47,7 @@ const SOURCES = {
   [GRADLE]: GRADLE_TAURI,
   [MANIFESTE]: MANIFESTE_TAURI,
   [`${NOS_ESSAI}/values/strings.xml`]: '<resources/>',
+  [`${NOS_TEXTES}/values/strings.xml`]: '<resources/>',
 };
 const PIECES_JACKSON = [
   'com.fasterxml.jackson.core:jackson-databind',
@@ -295,8 +297,23 @@ test('le projet Android signe la version finale avec keystore.properties, une se
     assert.deepEqual(await verifierPersonnalisations(racine), []);
   }));
 
+// « tauri android init » n'écrit le nom qu'à la création du projet : un projet déjà là garderait l'ancien.
+test('l’icône Android porte le nom Bouclé, même dans un projet créé avant le changement de nom', () =>
+  avecProjet(
+    { ...SOURCES, [`${GEN}/res/values/strings.xml`]: '<string name="app_name">"Baluchon"</string>' },
+    async racine => {
+      const { readFile } = await import('node:fs/promises');
+      assert.match((await verifierPersonnalisations(racine)).join('\n'), /strings\.xml : différent/);
+      await copierPersonnalisations(racine);
+      assert.deepEqual(await verifierPersonnalisations(racine), []);
+      const strings = await readFile(new URL(`../${NOS_TEXTES}/values/strings.xml`, import.meta.url), 'utf8');
+      assert.match(strings, /<string name="app_name">Bouclé<\/string>/);
+      assert.match(strings, /<string name="main_activity_title">Bouclé<\/string>/);
+    },
+  ));
+
 // L'essai (identifiant « .essai ») s'installe à côté de la vraie appli : il porte son propre nom.
-test('l’essai Android porte le nom « Baluchon essai » et un identifiant à part', () =>
+test('l’essai Android porte le nom « Bouclé essai » et un identifiant à part', () =>
   avecProjet(SOURCES, async racine => {
     const { readFile } = await import('node:fs/promises');
     const fautes = (await verifierPersonnalisations(racine)).join('\n');
@@ -306,8 +323,8 @@ test('l’essai Android porte le nom « Baluchon essai » et un identifiant à p
     await copierPersonnalisations(racine);
     const copie = await readFile(join(racine, 'src-tauri/gen/android/app/src/debug/res/values/strings.xml'), 'utf8');
     assert.equal(copie, '<resources/>');
-    assert.match(strings, /<string name="app_name">Baluchon essai<\/string>/);
-    assert.match(strings, /<string name="main_activity_title">Baluchon essai<\/string>/);
+    assert.match(strings, /<string name="app_name">Bouclé essai<\/string>/);
+    assert.match(strings, /<string name="main_activity_title">Bouclé essai<\/string>/);
     const conf = JSON.parse(await readFile(new URL('../src-tauri/tauri.conf.json', import.meta.url), 'utf8'));
     assert.equal(conf.bundle.android.debugApplicationIdSuffix, '.essai');
   }));

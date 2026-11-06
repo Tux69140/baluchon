@@ -55,10 +55,11 @@ fn objet_inconnu() -> String {
     "Objet introuvable.".to_owned()
 }
 
-pub(crate) const SAC_HORS_BORNES: &str = "Les pièces dans le sac dépassent la quantité prévue.";
+pub(crate) const SAC_HORS_BORNES: &str =
+    "Les pièces dans le baluchon dépassent la quantité prévue.";
 
-// La borne du sac, commune à toutes les écritures (phase 10) : de 0 à la quantité prévue, ou jusqu'à
-// ce qui est déjà dans le sac quand des pièces de trop attendent leur sortie — un excédent ne fait que
+// La borne du baluchon, commune à toutes les écritures (phase 10) : de 0 à la quantité prévue, ou jusqu'à
+// ce qui est déjà dans le baluchon quand des pièces de trop attendent leur sortie — un excédent ne fait que
 // décroître. `quantite` : la nouvelle quantité prévue, ou celle de la base si elle ne change pas.
 pub(crate) fn verifier_sac(
     connexion: &Connection,

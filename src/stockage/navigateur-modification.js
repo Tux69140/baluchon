@@ -63,12 +63,13 @@ export const modificationNavigateur = {
       ],
     });
   },
-  // « Retirer du voyage », puis « Plus tard » : plus demandé ni à acheter, ses pièces restent dans le sac.
+  // « Retirer du voyage », puis « Plus tard » : plus demandé ni à acheter, ses pièces restent dans le baluchon.
   // Son modèle devient écarté du voyage (« Choix de l'agent », conception de la phase 11).
   async marquerRetire(id, modifieLe) {
     const donnees = await ecritureDe('marquerRetire');
     const objets = donnees.objetsDuVoyage ?? [];
-    if (!(objets.find(o => o.id === id)?.dansLeSac > 0)) throw refus("Aucune pièce de cet objet n'est dans le sac.");
+    if (!(objets.find(o => o.id === id)?.dansLeSac > 0))
+      throw refus("Aucune pièce de cet objet n'est dans le baluchon.");
     ecrire({
       ...donnees,
       objetsDuVoyage: objets.map(o => (o.id === id ? { ...o, quantite: 0, achetes: 0, modifieLe } : o)),

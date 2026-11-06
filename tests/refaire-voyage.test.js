@@ -112,7 +112,7 @@ test('les catégories d’origine, en fin d’aperçu, restent en fin du voyage 
   );
 });
 
-test('copierAjout : l’objet d’origine dans le nouveau voyage, ni dans le sac ni acheté', () => {
+test('copierAjout : l’objet d’origine dans le nouveau voyage, ni dans le baluchon ni acheté', () => {
   const creme = origine().objets.find(x => x.id === 'ov-creme');
   assert.deepEqual(
     copierAjout(
@@ -132,7 +132,7 @@ test('copierAjout : l’objet d’origine dans le nouveau voyage, ni dans le sac
   );
 });
 
-test('un ajout « à acheter » revient à acheter, rien d’acheté, rien dans le sac', () => {
+test('un ajout « à acheter » revient à acheter, rien d’acheté, rien dans le baluchon', () => {
   const { cree, o } = creer();
   const creme = parNom(cree.objets, 'Crème solaire bio');
   const sienne = o.objets.find(x => x.id === 'ov-creme');

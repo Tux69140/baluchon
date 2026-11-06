@@ -1,5 +1,5 @@
 // Identifiants UUID v4 en texte (docs/PLAN.md, « Schéma »), tirés par crypto.getRandomValues :
-// disponible partout où tourne Baluchon (Android, Debian, Node), contrairement à
+// disponible partout où tourne Bouclé (Android, Debian, Node), contrairement à
 // crypto.randomUUID, qui exige une page « sécurisée ».
 export function nouvelId() {
   const octets = globalThis.crypto.getRandomValues(new Uint8Array(16));

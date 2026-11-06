@@ -1,7 +1,7 @@
-// Les pièces à sortir du sac dans la liste du voyage (phase 10 ; maquette validée le 2026-10-29,
+// Les pièces à sortir du baluchon dans la liste du voyage (phase 10 ; maquette validée le 2026-10-29,
 // docs/maquettes/plans-changent/, état « a-sortir ») : un « ! » à la place de la coche et la pastille
-// « N à sortir du sac » ; un objet retiré barré ; la catégorie marquée « ! », jamais « Bouclé ! », et pas
-// de « Sac bouclé ! » tant qu'une pièce attend sa sortie. Témoin : sans excédent, la catégorie est bouclée.
+// « N à sortir du baluchon » ; un objet retiré barré ; la catégorie marquée « ! », jamais « Bouclé ! », et pas
+// de « Baluchon bouclé ! » tant qu'une pièce attend sa sortie. Témoin : sans excédent, la catégorie est bouclée.
 import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { chromium } from 'playwright';
@@ -16,8 +16,8 @@ const juge = creerJuge();
 const serveur = await demarrerServeur();
 const navigateur = await chromium.launch();
 
-// Tout est emballé, sauf : T-shirts 8 prévus et 9 dans le sac ; Chaussures de marche retirées (0 prévu,
-// 1 dans le sac). Vêtements n'a que ces pièces-là en attente.
+// Tout est emballé, sauf : T-shirts 8 prévus et 9 dans le baluchon ; Chaussures de marche retirées (0 prévu,
+// 1 dans le baluchon). Vêtements n'a que ces pièces-là en attente.
 const emballe = avecPieces(o => o.quantite);
 const AVEC_EXCEDENT = {
   ...emballe,
@@ -95,7 +95,7 @@ try {
     );
     juge.exige(contraste(...tshirts.couleurs) >= 4.5, `${cas} : « ! » peu lisible ${vu(tshirts.couleurs)}`);
     juge.exige(vue.marqueVet > 0 && !vue.tamponVet, `${cas} : catégorie sans « ! » ou bouclée ${vu(vue)}`);
-    juge.exige(!vue.sacBoucle, `${cas} : « Sac bouclé ! » malgré des pièces à sortir`);
+    juge.exige(!vue.sacBoucle, `${cas} : « Baluchon bouclé ! » malgré des pièces à sortir`);
     if (format === 'tablette-paysage') juge.exige(vue.tuile, `${cas} : la tuile de Vêtements n'a pas son « ! »`);
     // Avec le filtre, les deux restent visibles : ils ne sont pas emballés.
     await page.click('#app [data-action="filtre"]');

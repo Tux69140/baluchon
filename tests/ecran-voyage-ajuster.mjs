@@ -2,7 +2,7 @@
 // « Ajuster cet objet » dans la fiche d'un objet du voyage.
 // - la ligne du haut ne dit que la catégorie ; le calcul vit sous « Quantité prévue » ;
 // - corriger la quantité la marque fixée manuellement et le reste à la relecture (critère du plan) ;
-// - baisser sous le sac demande « Sortir … du sac ? » à la fermeture de la fiche, pas avant ; « Garder » ne
+// - baisser sous le sac demande « Sortir … du baluchon ? » à la fermeture de la fiche, pas avant ; « Garder » ne
 //   change rien, « Retirer » fait suivre le sac (un double appui ne baisse qu'une fois) ; témoin : sans pièce
 //   de trop, rien n'est demandé ; le sac part de ce que la fiche montre pendant l'attente ;
 // - − inactif à 1, + inactif à 999 ; une quantité calculée au-delà de 999 descend ;
@@ -106,7 +106,7 @@ try {
     await fermerEssai(juge, cas, ouvert);
   }
 
-  // Baisser sous ce qui est dans le sac : aucune question pendant les appuis sur −, la fiche montre ce qui est
+  // Baisser sous ce qui est dans le baluchon : aucune question pendant les appuis sur −, la fiche montre ce qui est
   // prévu sans rien écrire ; la question vient une fois, à la fermeture, et compte les pièces qui sortent
   // (demande du chef de projet, 2026-10-29). « Garder N » ne change rien ; « Retirer N » (double appui) écrit.
   {
@@ -217,7 +217,7 @@ try {
       (await lireQuestion(page)) === null && remonte.quantite === 8 && remonte.dansLeSac === 8,
       `${cas} : baisse remontée ${vu(remonte)}`,
     );
-    // Le sac part de ce que la fiche montre : Chaussettes −3 (5 sur 5), puis − du sac : 4 sur 5. Le sac ne
+    // Le sac part de ce que la fiche montre : Chaussettes −3 (5 sur 5), puis − du baluchon : 4 sur 5. Le sac ne
     // dépasse plus la quantité voulue : elle s'écrit, et la fermeture ne demande rien.
     await ouvrirFiche(page, 'o-cha');
     for (let i = 0; i < 3; i++) await toucherFiche(page, 'quantite-moins');
@@ -233,7 +233,7 @@ try {
         (await lireQuestion(page)) === null &&
         apresSac.quantite === 5 &&
         apresSac.dansLeSac === 4,
-      `${cas} : − du sac sous une baisse en attente ${vu(sacBaisse)}, stocké ${vu(apresSac)}`,
+      `${cas} : − du baluchon sous une baisse en attente ${vu(sacBaisse)}, stocké ${vu(apresSac)}`,
     );
     await fermerEssai(juge, cas, ouvert);
   }
@@ -456,7 +456,7 @@ try {
   await serveur.fermer();
 }
 
-// La question « Sortir une pièce du sac ? » sur la fiche ouverte : tout dans le sac, puis −.
+// La question « Sortir une pièce du baluchon ? » sur la fiche ouverte : tout dans le baluchon, puis −.
 async function ouvrirQuestionBaisse(page) {
   await toucherFiche(page, 'tout');
   await toucherFiche(page, 'quantite-moins');

@@ -5,16 +5,17 @@
 
 import { POUR_QUI, validerComposition } from './composition.js';
 
+// L'ancien nom de l'appli reste ici : le changer rendrait illisibles les sauvegardes déjà faites.
 export const FORMAT_SAUVEGARDE = 'baluchon-sauvegarde';
 export const VERSION_SAUVEGARDE = 2;
 
 const deux = n => String(n).padStart(2, '0');
 
-// Heure locale : baluchon-AAAA-MM-JJ-HHhMM[-N].json ; N à partir de 2 quand le nom existe déjà.
+// Heure locale : boucle-AAAA-MM-JJ-HHhMM[-N].json ; N à partir de 2 quand le nom existe déjà.
 export function nomDeSauvegarde(date, { avantRestauration = false, numero = 1 } = {}) {
   const jour = `${date.getFullYear()}-${deux(date.getMonth() + 1)}-${deux(date.getDate())}`;
   const heure = `${deux(date.getHours())}h${deux(date.getMinutes())}`;
-  const prefixe = avantRestauration ? 'baluchon-avant-restauration' : 'baluchon';
+  const prefixe = avantRestauration ? 'boucle-avant-restauration' : 'boucle';
   const suffixe = numero > 1 ? `-${numero}` : '';
   return `${prefixe}-${jour}-${heure}${suffixe}.json`;
 }

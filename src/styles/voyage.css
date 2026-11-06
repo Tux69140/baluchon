@@ -14,7 +14,7 @@
 }
 
 /* ---------- Progression ---------- */
-/* Hauteur réservée : la carte a d'emblée la hauteur du bandeau « Sac bouclé ! » (mascotte, titre,
+/* Hauteur réservée : la carte a d'emblée la hauteur du bandeau « Baluchon bouclé ! » (mascotte, titre,
    ligne et jauge : 88 px), qui prend donc sa place sans rien pousser en dessous (AGENTS.md). La
    maquette réservait 76 px et poussait la liste de 12 px (décision du contrôleur, 2026-10-24). */
 .progression {

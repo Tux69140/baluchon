@@ -196,7 +196,7 @@ test('critère : retirer « Randonnée » sans rien cocher garde tous les objets
   assert.deepEqual(modification.etiquettes, []);
 });
 
-test('retirer « Randonnée » et accepter : avec une pièce dans le sac, l’objet attend sa sortie', () => {
+test('retirer « Randonnée » et accepter : avec une pièce dans le baluchon, l’objet attend sa sortie', () => {
   const contenu = retoucher(creer({ choisies: ['e-rando'] }), 'Chaussures de marche', { dansLeSac: 1 });
   const { modification, aSortir } = appliquer(contenu, infos(), [], ch => lignes(ch).map(l => l.cle));
   const chaussures = modifie(modification, 'Chaussures de marche');
@@ -207,7 +207,7 @@ test('retirer « Randonnée » et accepter : avec une pièce dans le sac, l’ob
   assert.deepEqual(modification.objetsRetires, []);
 });
 
-test('retirer « Camping » et accepter, rien dans le sac : objets et catégorie retirés', () => {
+test('retirer « Camping » et accepter, rien dans le baluchon : objets et catégorie retirés', () => {
   const contenu = creer({ choisies: ['e-camping'] });
   const { modification, aSortir } = appliquer(contenu, infos(), [], ch => lignes(ch).map(l => l.cle));
   const camping = contenu.categories.find(c => c.nom === 'Camping');
@@ -349,7 +349,7 @@ test('une quantité fixée manuellement ne figure pas quand ni dates ni voyageur
 });
 
 // Relecture finale, défaut 1 : remplacer une étiquette par une autre dans une même catégorie. L'objet qui
-// sort (rien dans le sac) et celui qui entre partagent la catégorie : elle ne doit pas être retirée.
+// sort (rien dans le baluchon) et celui qui entre partagent la catégorie : elle ne doit pas être retirée.
 test('échanger deux étiquettes dans une même catégorie ne retire pas la catégorie qui reçoit un objet', () => {
   const biblio = bibliotheque();
   biblio.categories.push(categorie('c-meteo', 'Météo', 3));
@@ -369,9 +369,9 @@ test('échanger deux étiquettes dans une même catégorie ne retire pas la cat�
   assert.equal(modification.objetsAjoutes.find(o => o.nom === 'Parapluie').categorieId, meteo.id);
 });
 
-// Relecture finale, défaut 2 : un objet à acheter qui revient avec toutes ses pièces dans le sac compte
+// Relecture finale, défaut 2 : un objet à acheter qui revient avec toutes ses pièces dans le baluchon compte
 // comme acheté (règle de la phase 9) : il ne retourne pas dans les Courses.
-test('un objet retiré qui revient, tout entier dans le sac, compte comme acheté', () => {
+test('un objet retiré qui revient, tout entier dans le baluchon, compte comme acheté', () => {
   const contenu = retoucher(creer({ choisies: ['e-camping'] }), 'Cartouches de gaz', {
     quantite: 0,
     dansLeSac: 3,

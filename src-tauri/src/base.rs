@@ -311,7 +311,7 @@ mod tests {
     }
 
     // Phase 9 : « acheté » devient un nombre de pièces. Un objet coché acheté, ou marqué « à acheter » et
-    // déjà tout entier dans le sac, l'est en entier ; les autres n'ont rien d'acheté.
+    // déjà tout entier dans le baluchon, l'est en entier ; les autres n'ont rien d'acheté.
     #[test]
     fn la_migration_005_compte_les_pieces_achetees() {
         let dossier = Dossier::nouveau();
@@ -365,7 +365,7 @@ mod tests {
         );
     }
 
-    // Phase 10 : une pièce de trop dans le sac attend sa sortie (dans_le_sac > quantite) ; la table ne
+    // Phase 10 : une pièce de trop dans le baluchon attend sa sortie (dans_le_sac > quantite) ; la table ne
     // l'interdit plus. Les achats restent bornés par la quantité.
     #[test]
     fn la_migration_006_garde_les_objets_et_permet_un_excedent() {

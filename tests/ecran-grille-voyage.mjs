@@ -1,5 +1,5 @@
 // Grille de la phase 14 : l'écran du voyage (liste, tuiles ou trois colonnes), son menu « ⋮ », la fiche d'objet,
-// les ajouts, les pièces à sortir du sac, les Courses, la fiche d'achat et le bandeau « Annuler » (d'un objet
+// les ajouts, les pièces à sortir du baluchon, les Courses, la fiche d'achat et le bandeau « Annuler » (d'un objet
 // retiré, d'un achat), à chaque format et chaque thème (voir tests/outils/grille.mjs). Les formats bloquants
 // jugent par le code de sortie ; telephone-paysage et telephone-etroit sont mis au rapport, en clair et en
 // sombre, dans captures-travail/phase-14/rapports/.
@@ -39,7 +39,7 @@ const NOMS_LONGS = {
   objetsDuVoyage: DONNEES.objetsDuVoyage.map(o => (o.id === 'o-tsh' ? { ...o, nom: LONG, aAcheter: true } : o)),
 };
 
-// Tout est emballé, sauf : T-shirts 8 prévus et 9 dans le sac ; Chaussures de marche retirées (0 prévu, 1 dans le sac).
+// Tout est emballé, sauf : T-shirts 8 prévus et 9 dans le baluchon ; Chaussures de marche retirées (0 prévu, 1 dans le baluchon).
 const emballe = avecPieces(o => o.quantite);
 const AVEC_EXCEDENT = {
   ...emballe,
@@ -104,7 +104,7 @@ const ficheAchat = id => async page => {
   await calme(page);
   if (id === 'o-tsh') await fenetreEntiere(page);
 };
-// Retirer Dentifrice (rien dans le sac) du voyage : la fiche se ferme, le bandeau « Annuler » vient.
+// Retirer Dentifrice (rien dans le baluchon) du voyage : la fiche se ferme, le bandeau « Annuler » vient.
 const retirerDentifrice = async page => {
   await voyage(page);
   await installerHorloge(page);

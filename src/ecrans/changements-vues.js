@@ -52,7 +52,7 @@ function sousTexte(t, langue, ligne, accepte) {
   }
   if (ligne.genre === 'retour') return mention(l(accepte ? 'revient' : 'resteRetire'));
   // Une sortie : rien n'est retiré d'office (US-27) ; cochée, l'objet sort de la liste, ou reste barré
-  // tant que ses pièces sont dans le sac.
+  // tant que ses pièces sont dans le baluchon.
   const raison = etiquetteDe(ligne)
     ? remplir(l('etiquetteRetiree'), { etiquette: etiquetteDe(ligne) })
     : groupeDe(t, ligne)

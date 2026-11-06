@@ -12,7 +12,7 @@
 //   dernier et atténuée ; une coche sous le filtre disparaît après la seconde ; après rechargement de
 //   la page, filtre toujours actif et coches gardées ; une catégorie qui y boucle dit pendant son tampon
 //   que ses objets sont masqués, puis descend au fond ;
-// - le dernier objet du voyage : bandeau « Sac bouclé ! » (témoin : absent avant), à sa place réservée :
+// - le dernier objet du voyage : bandeau « Baluchon bouclé ! » (témoin : absent avant), à sa place réservée :
 //   la liste en dessous ne bouge pas ;
 // - panne d'enregistrement : message en bas, la case revient à son état enregistré ; le message part
 //   au bout de six secondes ; une panne au milieu d'une rafale ramène aux pièces vraiment enregistrées,
@@ -307,7 +307,7 @@ try {
     await contexte.close();
   }
 
-  // Le dernier objet du voyage : « Sac bouclé ! ».
+  // Le dernier objet du voyage : « Baluchon bouclé ! ».
   {
     const { contexte, page, erreurs } = await ouvrirVoyage({
       donnees: avecPieces(o => (o.id === 'o-den' ? 0 : o.quantite)),

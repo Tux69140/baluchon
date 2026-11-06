@@ -76,8 +76,8 @@ export const boutonsDeQuantite = ({ quantite }) => ({
 // (preparerAjout, valeur 0) : il n'a jamais eu de formule, même mis ensuite dans la bibliothèque.
 export const aUneFormuleInitiale = ({ valeur }) => valeur > 0;
 
-// Baisser sous ce qui est déjà dans le sac demande une confirmation, puis le sac suit la quantité ; avec
-// « Plus tard » (phase 10), les pièces de trop restent dans le sac et attendent leur sortie.
+// Baisser sous ce qui est déjà dans le baluchon demande une confirmation, puis le sac suit la quantité ; avec
+// « Plus tard » (phase 10), les pièces de trop restent dans le baluchon et attendent leur sortie.
 export const reglageDeQuantite = (objet, quantite, { plusTard = false } = {}) => ({
   quantite,
   dansLeSac: plusTard ? objet.dansLeSac : Math.min(objet.dansLeSac, quantite),
@@ -86,14 +86,14 @@ export const reglageDeQuantite = (objet, quantite, { plusTard = false } = {}) =>
 
 // « Le garder dans le voyage », pour un objet retiré qui attend la sortie de ses pièces (phase 10) : la
 // quantité que donne sa formule pour ce voyage ; sans formule (ajouté à la main), ou si elle donne 0, ses
-// pièces dans le sac, fixées manuellement ; et les pièces achetées qui vont avec.
+// pièces dans le baluchon, fixées manuellement ; et les pièces achetées qui vont avec.
 export function quantiteGardee(objet, voyage) {
   const calcul = aUneFormuleInitiale(objet)
     ? calculerQuantite(objet, { ...joursEtNuits(voyage.depart, voyage.retour), ...composition(voyage) })
     : 0;
   const reprise =
     calcul > 0 ? { quantite: calcul, quantiteManuelle: false } : { quantite: objet.dansLeSac, quantiteManuelle: true };
-  // Tout entier dans le sac, un objet à acheter compte comme acheté (règle de la phase 9).
+  // Tout entier dans le baluchon, un objet à acheter compte comme acheté (règle de la phase 9).
   return { ...reprise, achetes: achetesApresSac({ ...objet, quantite: reprise.quantite }, objet.dansLeSac) };
 }
 

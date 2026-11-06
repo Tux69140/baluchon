@@ -77,7 +77,7 @@ export function genererVoyage(bibliotheque, infos, { choisies, ecartes, apercu }
 
 // Une étiquette, une catégorie et un objet de la bibliothèque copiés dans un voyage : à la création
 // comme quand les plans changent (src/modele/changements.js). « À acheter » reprend « consommable »
-// (écran Courses, phase 9) ; rien n'est encore dans le sac ni acheté.
+// (écran Courses, phase 9) ; rien n'est encore dans le baluchon ni acheté.
 export function copierEtiquette({ id, nom }, voyageId, ordre, { nouvelId, maintenant }) {
   return { id: nouvelId(), voyageId, modeleId: id, nom, ordre, modifieLe: maintenant };
 }
@@ -114,7 +114,7 @@ export function copierObjet(
 }
 
 // Un objet ajouté à la main dans un voyage d'origine, repris dans un voyage refait : tel quel (quantité,
-// « fixée manuellement », « à acheter »), sauf qu'il n'est encore ni dans le sac ni acheté.
+// « fixée manuellement », « à acheter »), sauf qu'il n'est encore ni dans le baluchon ni acheté.
 export function copierAjout(objet, { voyageId, categorieId }, { nouvelId, maintenant }) {
   return { ...objet, id: nouvelId(), voyageId, categorieId, dansLeSac: 0, achetes: 0, modifieLe: maintenant };
 }

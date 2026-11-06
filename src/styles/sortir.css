@@ -1,4 +1,4 @@
-/* Les pièces à sortir du sac (phase 10 ; maquette validée le 2026-10-29, docs/maquettes/plans-changent/) :
+/* Les pièces à sortir du baluchon (phase 10 ; maquette validée le 2026-10-29, docs/maquettes/plans-changent/) :
    un « ! » plein, au brun d'attention, à la place de la coche ; une pastille pleine, avec une icône et un
    mot ; jamais la couleur seule (docs/DESIGN.md). Pleine, elle se distingue de la pastille « à acheter »,
    claire, qui vit au même endroit. */
@@ -13,7 +13,7 @@
   font: 800 18px / 1 var(--police);
 }
 
-/* Retiré du voyage, ses pièces encore dans le sac : barré, comme un objet écarté de l'aperçu. */
+/* Retiré du voyage, ses pièces encore dans le baluchon : barré, comme un objet écarté de l'aperçu. */
 .objet[data-retire] .objet-nom {
   color: var(--encre-douce);
   text-decoration: line-through;
@@ -93,7 +93,7 @@
 }
 
 /* Sans pièce de trop, ni rappel ni « C'est fait » ; « Le garder » n'est que pour un objet retiré. Avec des
-   pièces de trop, « Tout dans le sac » ne servirait à rien ; retiré, il n'y a plus rien à ajuster. */
+   pièces de trop, « Tout dans le baluchon » ne servirait à rien ; retiré, il n'y a plus rien à ajuster. */
 .fiche-voyage:not([data-sortir]) .sortir-rappel,
 .fiche-voyage:not([data-sortir]) [data-fiche='fait'],
 .fiche-voyage:not([data-retire]) [data-fiche='garder'],

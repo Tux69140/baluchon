@@ -1,11 +1,11 @@
 {
-  "productName": "Baluchon essai",
+  "productName": "Bouclé essai",
   "identifier": "fr.biovibralyon.baluchon.essai",
   "app": {
     "windows": [
       {
         "label": "main",
-        "title": "Baluchon essai",
+        "title": "Bouclé essai",
         "width": 1280,
         "height": 800,
         "minWidth": 360,

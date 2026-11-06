@@ -92,8 +92,8 @@ export function extraitAvant(bibliotheque, cible) {
 
 // Ce que la question avant de supprimer un voyage chiffre (décision 10 de la phase 11) : objets, tous ceux de
 // sa liste, retirés compris (un objet retiré qui attend la sortie de ses pièces y est encore montré : le
-// total est celui de l'en-tête « Dans le sac x / N », et « dont » ne le dépasse jamais ; décision R9 de la
-// relecture finale) ; dansLeSac, ceux qui ont au moins une pièce dans le sac (on compte des objets, pas des
+// total est celui de l'en-tête « Dans le baluchon x / N », et « dont » ne le dépasse jamais ; décision R9 de la
+// relecture finale) ; dansLeSac, ceux qui ont au moins une pièce dans le baluchon (on compte des objets, pas des
 // pièces).
 export const consequencesVoyage = ({ objets }) => ({
   objets: objets.length,

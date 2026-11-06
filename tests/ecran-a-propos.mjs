@@ -3,7 +3,7 @@
 // - L'écran dit « Version 0.1.0 » (lue dans package.json), la licence GPL-3.0-or-later, Phosphor et Baumans,
 //   et la ligne « Traduction » (texte original en français) ; ni « GitHub » ni « BagPacker » dans la page.
 // - Les deux liens ouvrent le site par le navigateur du système (ici : window.open, espionné ; aucune requête
-//   ne quitte l'appli) : « Découvrir Baluchon » et « Nouvelles versions », aux adresses de la conception.
+//   ne quitte l'appli) : « Découvrir Bouclé » et « Nouvelles versions », aux adresses de la conception.
 // - La touche retour (Android) ramène à l'accueil ; le menu ouvert sur l'écran marque « À propos » comme courant.
 // - Cibles de 44 px, pas de défilement de côté, rien sous les barres système, deux colonnes dès 900 px de
 //   large, clair et sombre ; captures a-propos-….

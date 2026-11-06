@@ -12,7 +12,7 @@ import { attendreEcran, ecrireStockage, lireStockage, ouvrir } from './page.mjs'
 export const R = fr.reglages.sauvegarde;
 export const Q = R.restauration;
 const MAINTENANT = new Date('2026-10-31T18:40:00');
-export const COPIE = 'baluchon-avant-restauration-2026-10-31-18h40.json';
+export const COPIE = 'boucle-avant-restauration-2026-10-31-18h40.json';
 export const DIALOGUE = 'dialog[role="alertdialog"]:not([data-fermeture])';
 export const CHAMP = '[data-champ="fichier"]';
 export const vu = e => JSON.stringify(e);

@@ -142,7 +142,7 @@ async function jusquALApercu(page, cochees) {
 }
 
 // Ce que le stockage garde d'un voyage : le voyage, ses étiquettes copiées, ses catégories, ses objets
-// (quantités et état dans le sac compris), pour comparer avant et après sans passer par l'affichage.
+// (quantités et état dans le baluchon compris), pour comparer avant et après sans passer par l'affichage.
 async function voyageStocke(page, nom) {
   const d = await lireStockage(page);
   const voyage = d.voyages.find(v => v.nom === nom);

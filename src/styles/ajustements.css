@@ -3,8 +3,8 @@
    réglage et « Supprimer » sont ceux de fiche.css, fiche-modele.css et etiquettes.css. */
 
 /* ---------- Fiche de l'objet : « Ajuster cet objet » ----------
-   Sous ce que la fiche montre déjà (dans le sac, note), un trait : ce qui suit change l'objet dans ce
-   voyage, et non ce qui est dans le sac. */
+   Sous ce que la fiche montre déjà (dans le baluchon, note), un trait : ce qui suit change l'objet dans ce
+   voyage, et non ce qui est dans le baluchon. */
 .fiche-ajuster {
   gap: var(--e-md);
   padding-top: var(--e-lg);
@@ -27,7 +27,7 @@
   font-weight: 400;
 }
 
-/* Le compteur de la quantité prévue, un cran sous celui du sac : le sac reste le geste du jour. */
+/* Le compteur de la quantité prévue, un cran sous celui du baluchon : le sac reste le geste du jour. */
 .fiche-ajuster .compteur {
   gap: var(--e-sm);
 }

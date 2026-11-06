@@ -1,6 +1,6 @@
 // L'écran Courses d'un voyage (#/voyage/:id/courses ; docs/PRD.md, US-24 ; décisions du chef de projet du
 // 2026-10-29, docs/superpowers/specs/2026-10-29-phase-9-courses-design.md) : les objets qui restent à
-// acheter, par catégorie ; la case compte les pièces achetées comme celle du sac. Un objet tout acheté reste
+// acheter, par catégorie ; la case compte les pièces achetées comme celle du baluchon. Un objet tout acheté reste
 // grisé une seconde, puis part, et le bandeau « Annuler » de la phase 7 le rend pendant 10 s : on fait les
 // courses téléphone en main, un appui de trop doit se rattraper.
 import { remplir } from '../i18n/traduction.js';
@@ -15,7 +15,7 @@ import { lireIdentifiant } from './voyage.js';
 import { vueCourses } from './courses-vues.js';
 import { vueAlerte, vueIntrouvable } from './voyage-vues.js';
 
-// Le répit d'un objet tout juste acheté, comme celui d'un objet coché dans le sac (docs/PRD.md).
+// Le répit d'un objet tout juste acheté, comme celui d'un objet coché dans le baluchon (docs/PRD.md).
 const REPIT = 1000;
 
 function ouvrirCourses(app, contenuInitial, contexte) {

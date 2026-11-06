@@ -174,8 +174,8 @@ impl Base {
         tx.commit().map_err(en_texte)
     }
 
-    // « Retirer du voyage », puis « Plus tard » : l'objet garde ses pièces dans le sac, n'est plus
-    // demandé (quantité 0) ni à acheter. Sans pièce dans le sac, il n'a rien à attendre : refusé.
+    // « Retirer du voyage », puis « Plus tard » : l'objet garde ses pièces dans le baluchon, n'est plus
+    // demandé (quantité 0) ni à acheter. Sans pièce dans le baluchon, il n'a rien à attendre : refusé.
     // Son modèle devient écarté du voyage (« Choix de l'agent », conception de la phase 11).
     pub fn marquer_retire(&self, id: &str, modifie_le: &str) -> Result<(), String> {
         let connexion = self.connexion()?;
@@ -187,13 +187,16 @@ impl Base {
                 params![id, modifie_le],
             )
             .map_err(en_texte)?;
-        une_ligne(modifiees, "Aucune pièce de cet objet n'est dans le sac.")?;
+        une_ligne(
+            modifiees,
+            "Aucune pièce de cet objet n'est dans le baluchon.",
+        )?;
         ecarter(&tx, id)?;
         tx.commit().map_err(en_texte)
     }
 
-    // « Le garder dans le voyage » : il reprend une quantité, ses pièces restent dans le sac ; tout entier
-    // dans le sac, un objet à acheter compte comme acheté (le modèle donne les pièces achetées).
+    // « Le garder dans le voyage » : il reprend une quantité, ses pièces restent dans le baluchon ; tout entier
+    // dans le baluchon, un objet à acheter compte comme acheté (le modèle donne les pièces achetées).
     pub fn garder_dans_le_voyage(
         &self,
         id: &str,

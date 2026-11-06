@@ -1,4 +1,4 @@
-// Les règles du sac : pièces, progression, ordre (docs/PRD.md, « Écrans et gestes »).
+// Les règles du baluchon : pièces, progression, ordre (docs/PRD.md, « Écrans et gestes »).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
@@ -85,9 +85,9 @@ test('catégorie suivante non bouclée, en reprenant au début', () => {
   assert.equal(categorieSuivante(['pap', 'toi'], 'toi', bouclee), null);
 });
 
-// Phase 10 : une pièce de trop dans le sac (quantité baissée, objet retiré) attend sa sortie ; tant
+// Phase 10 : une pièce de trop dans le baluchon (quantité baissée, objet retiré) attend sa sortie ; tant
 // qu'elle n'est pas sortie, l'objet n'est pas emballé (décisions du chef de projet, 2026-10-29).
-test('T-shirts 3 prévus, 4 dans le sac : une pièce à sortir, pas emballé', () => {
+test('T-shirts 3 prévus, 4 dans le baluchon : une pièce à sortir, pas emballé', () => {
   const tshirts = o(4, 3, 'T-shirts');
   assert.equal(piecesASortir(tshirts), 1);
   assert.equal(estComplet(tshirts), false);

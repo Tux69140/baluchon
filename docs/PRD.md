@@ -1,4 +1,4 @@
-# PRD — Baluchon
+# PRD — Bouclé
 
 ## Problème
 
@@ -8,7 +8,7 @@ Modifier BagPacker n'est pas possible : c'est une appli propriétaire, compilée
 
 ## Solution
 
-Baluchon est une appli de listes de bagages libre et hors ligne, dont toute la logique de génération est entre les mains de l'utilisateur :
+Bouclé est une appli de listes de bagages libre et hors ligne, dont toute la logique de génération est entre les mains de l'utilisateur :
 
 - une **bibliothèque** de catégories et d'objets modèles, entièrement modifiable, livrée avec une bibliothèque de départ complète ;
 - des **groupes d'étiquettes** (Activités, Climat, Transport, Hébergement…) que l'utilisateur crée lui-même. Un objet ou une catégorie entre dans la liste si l'une de ses étiquettes est cochée pour le voyage, ou s'il est « toujours inclus » ;
@@ -22,7 +22,7 @@ Chaque voyage est une copie indépendante de la bibliothèque : l'historique des
 
 **Utilisateur principal** : un couple francophone qui part en voyage à une fréquence variable, pour des séjours de nature différente (randonnée, camping, week-end en ville, vacances). Il prépare les deux sacs ensemble, surtout sur tablette, la veille ou l'avant-veille du départ. Il connaît ses habitudes et veut que l'appli les retienne une fois pour toutes, y compris ce qu'il faut acheter et emporter à manger.
 
-**Utilisateur secondaire** : toute personne qui installe Baluchon depuis sa page de publication, éventuellement dans une autre langue, et adapte la bibliothèque de départ à ses propres voyages ; ou un contributeur bénévole qui traduit l'interface.
+**Utilisateur secondaire** : toute personne qui installe Bouclé depuis sa page de publication, éventuellement dans une autre langue, et adapte la bibliothèque de départ à ses propres voyages ; ou un contributeur bénévole qui traduit l'interface.
 
 ## User Stories
 
@@ -74,14 +74,14 @@ Chaque voyage est une copie indépendante de la bibliothèque : l'historique des
 - **US-31** : En tant qu'utilisateur, je veux créer une sauvegarde complète (bibliothèque et voyages) dans un fichier, afin de me protéger d'une perte de l'appareil.
 - **US-32** : En tant qu'utilisateur, je veux restaurer une sauvegarde, avec une copie automatique de l'état actuel juste avant, afin de pouvoir revenir en arrière après une mauvaise manipulation.
 - **US-33** : En tant qu'utilisateur, je veux qu'un fichier de sauvegarde invalide soit refusé avec un message clair sans rien changer, afin de ne jamais abîmer mes données.
-- **US-34** : En tant qu'utilisateur, je veux transférer mes données de la tablette vers le téléphone ou l'ordinateur par le même fichier de sauvegarde, afin d'utiliser Baluchon sur chaque appareil.
+- **US-34** : En tant qu'utilisateur, je veux transférer mes données de la tablette vers le téléphone ou l'ordinateur par le même fichier de sauvegarde, afin d'utiliser Bouclé sur chaque appareil.
 
 **Général**
 
 - **US-35** : En tant qu'utilisateur, je veux que toutes les fonctions marchent sans connexion, afin de m'en servir en voyage.
 - **US-36** : En tant qu'utilisateur sur tablette ou ordinateur, je veux voir en même temps le voyage, ses catégories et les objets de la catégorie choisie, afin de profiter de la largeur de l'écran.
 - **US-37** : En tant qu'utilisateur, je veux un thème clair et un thème sombre, qui suivent l'appareil par défaut et se changent dans les réglages, afin de lire confortablement à toute heure.
-- **US-38** : En tant que contributeur, je veux traduire tous les textes de l'interface et de la bibliothèque de départ sans toucher au reste de l'appli, afin de rendre Baluchon disponible dans ma langue.
+- **US-38** : En tant que contributeur, je veux traduire tous les textes de l'interface et de la bibliothèque de départ sans toucher au reste de l'appli, afin de rendre Bouclé disponible dans ma langue.
 - **US-39** : En tant qu'utilisateur public, je veux que l'appli et la bibliothèque de départ s'affichent dans la langue de mon appareil quand une traduction existe, sinon en français, afin de l'utiliser sans effort.
 
 ## Critères de succès
@@ -92,7 +92,7 @@ Chaque voyage est une copie indépendante de la bibliothèque : l'historique des
 4. L'écran Courses d'un voyage liste tous ses objets consommables avec leurs quantités, sans saisie supplémentaire.
 5. Une sauvegarde créée sur la tablette puis restaurée sur l'ordinateur reproduit à l'identique la bibliothèque et tous les voyages, coches et quantités comprises.
 6. En mode avion, toutes les user stories ci-dessus s'exécutent sans erreur.
-7. Le prochain voyage réel du couple est préparé entièrement avec Baluchon, et BagPacker est désinstallé de la tablette.
+7. Le prochain voyage réel du couple est préparé entièrement avec Bouclé, et BagPacker est désinstallé de la tablette.
 8. À 393×873 (téléphone), 800×1280 et 1280×800 (tablette) et sur ordinateur, en thème clair comme sombre : aucun écran ne défile de côté, aucun élément ne passe sous les barres système, et chaque commande offre une cible d'au moins 44×44 px. Aucun texte d'interface n'existe en dehors des fichiers traduisibles.
 
 ## Hors périmètre
@@ -168,15 +168,16 @@ Chaque voyage est une copie indépendante de la bibliothèque : l'historique des
 **Données**
 
 - Sauvegarde : un seul fichier, daté dans son nom, déposé dans le dossier Téléchargements de l'appareil ; Réglages affiche la date de la dernière sauvegarde faite depuis cet appareil. Pas d'envoi direct vers une autre appli : on transporte le fichier soi-même.
-- Restauration : on choisit le fichier avec le sélecteur de l'appareil ; la confirmation dit la date de la sauvegarde et ce qu'elle contient ; elle remplace tout, après une copie automatique de l'état actuel au même endroit. Une sauvegarde d'une version plus ancienne de Baluchon est acceptée, d'une version plus récente refusée.
+- Restauration : on choisit le fichier avec le sélecteur de l'appareil ; la confirmation dit la date de la sauvegarde et ce qu'elle contient ; elle remplace tout, après une copie automatique de l'état actuel au même endroit. Une sauvegarde d'une version plus ancienne de Bouclé est acceptée, d'une version plus récente refusée.
 - Thème clair et sombre, qui suit l'appareil par défaut (choix Appareil, Clair, Sombre) ; ce réglage reste propre à chaque appareil.
 - Le filtre « Reste à emballer » est retenu voyage par voyage, sur l'appareil, hors base et hors sauvegarde.
 - Langue : celle de l'appareil, relue à chaque démarrage, sans réglage dans l'appli ; une variante régionale prend la langue de base ; sans traduction, le français. La bibliothèque de départ est installée une fois, dans la langue du premier lancement si sa traduction est complète (sinon en français), puis devient la propriété de l'utilisateur (décisions du chef de projet, 2026-11-01).
-- « À propos » (décisions du chef de projet, 2026-11-01) : dernière entrée du menu ; mascotte, nom et version, licence GPL, « hors ligne, sans traceur », crédits, ligne « Traduction » ; liens « Découvrir Baluchon » (https://baluchon.biovibralyon.fr/) et « Nouvelles versions » (https://baluchon.biovibralyon.fr/telecharger), ouverts dans le navigateur ; ni lien GitHub ni mention de BagPacker.
+- « À propos » (décisions du chef de projet, 2026-11-01) : dernière entrée du menu ; mascotte, nom et version, licence GPL, « hors ligne, sans traceur », crédits, ligne « Traduction » ; liens « Découvrir Bouclé » (https://baluchon.biovibralyon.fr/) et « Nouvelles versions » (https://baluchon.biovibralyon.fr/telecharger), ouverts dans le navigateur ; ni lien GitHub ni mention de BagPacker.
 
 **Identité**
 
-- Nom affiché : Baluchon. Disposition inspirée de BagPacker et restylée, palette de Paré, titres en police Baumans, intégrée à l'appli pour fonctionner hors ligne.
+- **Changement de nom** (décision du chef de projet, 2026-11-06) : l'appli s'appelait Baluchon ; deux applis antérieures portent ce nom (listes de bagages sur iPhone, dépenses partagées sur F-Droid). Elle s'appelle désormais Bouclé. Le Baluchon reste la mascotte, et le mot « baluchon » désigne dans l'interface ce qu'on prépare (« Dans le baluchon », « Baluchon bouclé ! ») ; les vrais sacs de la bibliothèque (« Sac à dos ») gardent leur nom. L'identifiant `fr.biovibralyon.baluchon`, la base de données, le format de sauvegarde et le nom interne du paquet Linux ne changent pas : les appareils installés se mettent à jour et gardent leurs données.
+- Nom affiché : Bouclé. Disposition inspirée de BagPacker et restylée, palette de Paré, titres en police Baumans, intégrée à l'appli pour fonctionner hors ligne.
 - Accessibilité : contraste de 4,5:1 au minimum, cibles tactiles de 44 px, aucune information portée par la couleur seule, animations réduites quand l'appareil le demande.
 
 ## Notes complémentaires

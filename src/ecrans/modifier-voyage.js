@@ -4,7 +4,7 @@
 // rouvert prérempli — nom, destination, voyageurs, dates, étiquettes —, dont la dernière étape,
 // « Changements », liste ce que la modification entraîne, à accepter ou refuser ligne par ligne. Rien ne
 // change sans « Appliquer les changements », qui écrit tout en une fois puis revient au voyage ; s'il
-// reste des pièces à sortir du sac, l'écran du voyage pose la question (src/ecrans/sortie-du-sac.js).
+// reste des pièces à sortir du baluchon, l'écran du voyage pose la question (src/ecrans/sortie-du-sac.js).
 // Sans aucun objet qui change, on enregistre directement. La bibliothèque n'est jamais touchée.
 import { appliquerChangements, calculerChangements, choisiesDuVoyage } from '../modele/changements.js';
 import { composition } from '../modele/composition.js';

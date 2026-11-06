@@ -1,6 +1,6 @@
 import { defineConfig } from 'vite';
 
-// Le plus ancien moteur de pages où Baluchon doit s'afficher : le WebView d'Android 7.1 (Chrome 116,
+// Le plus ancien moteur de pages où Bouclé doit s'afficher : le WebView d'Android 7.1 (Chrome 116,
 // téléphone Asus, 24 octobre 2026). Lightning CSS y traduit ce qu'il ne connaît pas, light-dark() en tête.
 const MOTEURS_ANCIENS = { chrome: 116 << 16, safari: 17 << 16 };
 

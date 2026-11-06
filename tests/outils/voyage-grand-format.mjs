@@ -13,7 +13,7 @@ export const PIEGE = 'Très très longue <b>catégorie</b> "piégée"';
 const partage = { parPersonne: false };
 const note = { note: 'Une note.' };
 
-// [clé, nom, picto, couleur, [[nom, quantité, dans le sac, autres champs]]]
+// [clé, nom, picto, couleur, [[nom, quantité, dans le baluchon, autres champs]]]
 const CINQ = [
   [
     'vet',

@@ -61,7 +61,7 @@ const bandeauVenu = page =>
 const sansErreurSimulee = ouvert =>
   ouvert.erreurs.splice(0, ouvert.erreurs.length, ...ouvert.erreurs.filter(e => !e.includes('Panne simulée')));
 
-// Retirer tout de suite : « Retirer » pour un objet sans pièce dans le sac ; pour un objet emballé, la
+// Retirer tout de suite : « Retirer » pour un objet sans pièce dans le baluchon ; pour un objet emballé, la
 // question propose « Plus tard » et « C’est fait » (phase 10), et c’est « C’est fait » qui le retire.
 async function repondreRetrait(page, options = {}) {
   const { boutons } = await lireQuestion(page);
@@ -99,7 +99,7 @@ const menu = page =>
 try {
   await mkdir(CAPTURES, { recursive: true });
 
-  // Pantalons, 3 pièces sur 4 dans le sac : la question, « Garder », puis « Retirer » et « Annuler ».
+  // Pantalons, 3 pièces sur 4 dans le baluchon : la question, « Garder », puis « Retirer » et « Annuler ».
   {
     const cas = 'retirer puis annuler';
     const ouvert = await ouvrirEssai();
@@ -139,7 +139,7 @@ try {
       vu(await objetStocke(page, 'o-pan')) === vu(original('o-pan')) && (await ligne(page, 'o-pan'))?.recent,
       `${cas} : « Annuler » ${vu(await objetStocke(page, 'o-pan'))}, ligne ${vu(await ligne(page, 'o-pan'))}`,
     );
-    // Pull, une seule pièce dans le sac.
+    // Pull, une seule pièce dans le baluchon.
     const pull = await retirer(page, 'o-pul', r.garder);
     juge.exige(
       vu(pull?.textes) === vu([r.bibliotheque, remplir(r.sortir.one, { compte: '1 pièce' })]) &&

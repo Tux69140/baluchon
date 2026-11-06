@@ -1,4 +1,4 @@
-// Les Courses : ce qui reste à acheter, les pièces achetées comptées comme celles du sac (docs/PRD.md,
+// Les Courses : ce qui reste à acheter, les pièces achetées comptées comme celles du baluchon (docs/PRD.md,
 // US-23, US-24 ; décisions du chef de projet du 2026-10-29,
 // docs/superpowers/specs/2026-10-29-phase-9-courses-design.md). Chaque règle n'est écrite qu'ici.
 import { etatDePieces } from './sac.js';
@@ -16,8 +16,8 @@ export function bornerAchetes(objet, valeur) {
   return Math.min(Math.max(Math.trunc(valeur), 0), objet.quantite);
 }
 
-// Mis en entier dans le sac, un objet marqué a forcément été acheté (ou trouvé à la maison) : il compte
-// comme acheté, et le ressortir du sac ne le remet pas dans les Courses.
+// Mis en entier dans le baluchon, un objet marqué a forcément été acheté (ou trouvé à la maison) : il compte
+// comme acheté, et le ressortir du baluchon ne le remet pas dans les Courses.
 export const achetesApresSac = (objet, dansLeSac) =>
   objet.aAcheter && dansLeSac >= objet.quantite ? objet.quantite : objet.achetes;
 

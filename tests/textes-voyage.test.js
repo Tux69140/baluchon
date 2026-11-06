@@ -111,15 +111,15 @@ test('les phrases de la maquette sont reprises', () => {
   const pieces = n => remplir(pluriel('ajustement.pieces', n), { n });
   // La question vient à la fermeture de la fiche : elle compte les pièces qui sortent (2026-10-29).
   const baisse = (cle, n, valeurs) => remplir(pluriel(`ajustement.baisse.${cle}`, n), { n, ...valeurs });
-  assert.equal(baisse('titre', 1), `Sortir une pièce du sac${NB}?`);
-  assert.equal(baisse('titre', 3), `Sortir 3 pièces du sac${NB}?`);
+  assert.equal(baisse('titre', 1), `Sortir une pièce du baluchon${NB}?`);
+  assert.equal(baisse('titre', 3), `Sortir 3 pièces du baluchon${NB}?`);
   assert.equal(
     baisse('texte', 1, { nom: 'Bonnet', compte: pieces(2), quantite: 1 }),
-    `Les 2 pièces de «${NB}Bonnet${NB}» sont déjà dans le sac. En prévoir 1 en sort une.`,
+    `Les 2 pièces de «${NB}Bonnet${NB}» sont déjà dans le baluchon. En prévoir 1 en sort une.`,
   );
   assert.equal(
     baisse('texte', 3, { nom: 'Chaussettes', compte: pieces(8), quantite: 5 }),
-    `Les 8 pièces de «${NB}Chaussettes${NB}» sont déjà dans le sac. En prévoir 5 en sort 3.`,
+    `Les 8 pièces de «${NB}Chaussettes${NB}» sont déjà dans le baluchon. En prévoir 5 en sort 3.`,
   );
   assert.equal(t('ajustement.baisse.garder', { n: 2 }), 'Garder 2');
   assert.equal(
@@ -128,13 +128,13 @@ test('les phrases de la maquette sont reprises', () => {
   );
   assert.equal(
     remplir(pluriel('ajustement.retrait.sortir', 3), { compte: pieces(3) }),
-    `Ses 3 pièces sont dans le sac${NB}: sortez-les, puis touchez «${NB}C’est fait${NB}». «${NB}Plus tard${NB}»${NB}: il reste barré dans la liste, avec un «${NB}!${NB}», jusqu’à ce qu’elles soient sorties.`,
+    `Ses 3 pièces sont dans le baluchon${NB}: sortez-les, puis touchez «${NB}C’est fait${NB}». «${NB}Plus tard${NB}»${NB}: il reste barré dans la liste, avec un «${NB}!${NB}», jusqu’à ce qu’elles soient sorties.`,
   );
   assert.deepEqual(
     [lire('sortie.plusTard'), lire('sortie.fait'), lire('sortie.garder')],
     ['Plus tard', 'C’est fait', 'Le garder dans le voyage'],
   );
-  assert.equal(remplir(pluriel('voyage.aSortir', 1), { n: 1 }), '1 à sortir du sac');
+  assert.equal(remplir(pluriel('voyage.aSortir', 1), { n: 1 }), '1 à sortir du baluchon');
   assert.equal(t('ajustement.retrait.titre', { nom: 'Pull' }), `Retirer «${NB}Pull${NB}» de ce voyage${NB}?`);
   assert.equal(
     t('ajustement.retrait.bandeauCategorie', { nom: 'Palmes', categorie: 'Plongée' }),
@@ -227,7 +227,7 @@ test('les textes de la phase 11 existent et se composent comme la maquette', () 
       compte: compte(12),
       sac: t('suppressionVoyage.dansLeSac', { n: 3 }),
     }),
-    'Sa liste de 12 objets, dont 3 déjà dans le sac, disparaîtra. La bibliothèque n’est pas touchée.',
+    'Sa liste de 12 objets, dont 3 déjà dans le baluchon, disparaîtra. La bibliothèque n’est pas touchée.',
   );
   // Un cas mêlé : une étiquette et un objet, joints par « et », forme « plusieurs » (phraseDisparus).
   const debut = remplir(d('et'), {

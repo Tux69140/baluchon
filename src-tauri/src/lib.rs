@@ -331,5 +331,5 @@ pub fn run() {
             garder_dans_le_voyage
         ])
         .run(contexte)
-        .expect("Baluchon n'a pas pu démarrer");
+        .expect("Bouclé n'a pas pu démarrer");
 }
