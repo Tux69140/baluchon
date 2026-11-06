@@ -118,6 +118,11 @@ Le mot de passe n'est écrit nulle part ailleurs que dans KeePass : `pnpm paquet
 
 Ces deux fichiers doivent être joints à l'entrée KeePass qui garde le mot de passe. Pour les remettre en place sur un autre ordinateur : créer le dossier `~/.local/share/baluchon/`, y enregistrer les deux pièces jointes de l'entrée, puis restreindre les droits (`chmod 600` sur chacun) et vérifier que `storeFile` dans `cle.properties` désigne bien l'emplacement de `baluchon.jks`. Pour utiliser une clé rangée ailleurs, indiquer le chemin du fichier `cle.properties` (et non du `.jks`) dans la variable `BALUCHON_CLE`. Dans `cle.properties`, `storeFile` doit être un chemin absolu.
 
+```bash
+Vérifier une signature :
+~/Android/Sdk/build-tools/36.0.0/apksigner verify --print-certs artifacts/baluchon-0.1.0.apk
+```
+
 ## Les essais de développement, à part des vraies données
 
 - `pnpm bureau` : ouvre sur l'ordinateur « Baluchon essai », avec ses propres données (dossier `~/.local/share/fr.biovibralyon.baluchon.essai/`). C'est la seule façon de lancer la version de développement sur l'ordinateur ; `pnpm tauri dev` refuse de démarrer, pour ne jamais toucher aux vraies données.
