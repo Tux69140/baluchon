@@ -1,0 +1,29 @@
+/* Page « Notes de version » : une colonne de lecture, chaque version sous un trait. */
+.notes-intro {
+  margin: 0 0 32px;
+  color: var(--encre-douce);
+}
+[data-notes] {
+  max-width: 760px;
+}
+[data-notes] article {
+  padding: 24px 0;
+  border-top: 1px solid var(--separation);
+}
+[data-notes] h2 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+[data-notes] time {
+  color: var(--encre-douce);
+}
+[data-notes] ul {
+  margin: 12px 0 0;
+  padding-left: 1.2em;
+}
+.note-appareil {
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: var(--releve);
+  font-size: 0.9rem;
+}
