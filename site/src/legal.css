@@ -1,0 +1,36 @@
+/* Pages légales : une colonne de lecture, sur le modèle d'Attablés. */
+.entete nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 20px;
+}
+.entete nav a {
+  color: var(--info);
+  font-weight: 600;
+}
+.entete nav a[aria-current='page'] {
+  color: var(--encre);
+}
+.legal {
+  max-width: 760px;
+}
+.legal h2 {
+  margin: 40px 0 8px;
+  font-size: 1.5rem;
+}
+.legal p,
+.legal li {
+  color: var(--encre-douce);
+}
+.legal strong {
+  color: var(--encre);
+}
+.legal a {
+  overflow-wrap: anywhere;
+}
+.mise-a-jour {
+  margin-top: 56px;
+  padding-top: 20px;
+  border-top: 1px solid var(--separation);
+  font-size: 0.95rem;
+}
