@@ -1,0 +1,324 @@
+/* L'appli dessinée dans la tablette et le téléphone de l'accueil, et la pile de valises du haut de page
+   (maquette acceptée le 2026-11-05). */
+/* La pile */
+.pile {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 520px;
+  display: grid;
+  gap: 13px;
+}
+.pile-mascotte {
+  width: 30%;
+  margin: 0 auto calc(-13px - 3.9%);
+}
+.pile-mascotte svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.rang {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+.valise {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: clamp(60px, 6vw, 92px);
+  border-radius: 16px;
+  background: var(--c);
+  color: var(--encre);
+}
+.valise::before {
+  content: '';
+  position: absolute;
+  top: -12px;
+  left: 50%;
+  width: 38px;
+  height: 13px;
+  margin-left: -19px;
+  border: 4px solid #f4f2ea;
+  border-bottom: 0;
+  border-radius: 9px 9px 0 0;
+}
+.valise svg {
+  width: clamp(32px, 3.4vw, 48px);
+  height: clamp(32px, 3.4vw, 48px);
+}
+.valise .tampon {
+  position: absolute;
+  right: 6px;
+  bottom: 6px;
+  font-size: clamp(12px, 1.2vw, 16px);
+}
+
+/* L'appli dessinée dans les appareils */
+.ecran {
+  background: var(--fond);
+  color: var(--encre);
+  font-size: 13px;
+  line-height: 1.3;
+  text-align: left;
+}
+.voyage-titre {
+  margin: 0;
+  font: 400 22px/1.1 var(--titre);
+}
+.voyage-sous {
+  margin: 2px 0 10px;
+  color: var(--encre-douce);
+}
+.sac {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 6px;
+  padding: 9px 11px;
+  border: 1px solid var(--separation);
+  border-radius: 12px;
+  background: var(--carte);
+  margin-bottom: 8px;
+}
+.sac .jauge {
+  grid-column: 1 / -1;
+}
+.jauge {
+  display: block;
+  height: 6px;
+  overflow: hidden;
+  border-radius: 3px;
+  background: var(--actif);
+}
+.jauge i {
+  display: block;
+  height: 100%;
+  border-radius: 3px;
+  background: var(--encre);
+}
+.jauge i.pleine {
+  background: var(--principal);
+}
+.categorie {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px 9px;
+  border: 1px solid var(--separation);
+  border-radius: 12px;
+  background: var(--carte);
+  margin-top: 7px;
+}
+.categorie-texte {
+  flex: 1;
+  min-width: 0;
+  display: grid;
+  gap: 4px;
+}
+.pave {
+  display: inline-flex;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  color: var(--encre);
+}
+.pave svg {
+  width: 22px;
+  height: 22px;
+}
+.compte {
+  color: var(--encre-douce);
+  font-variant-numeric: tabular-nums;
+}
+.tampon {
+  flex: none;
+  padding: 0 5px;
+  border: 2px solid var(--principal);
+  border-radius: 8px;
+  background: var(--carte);
+  color: var(--principal);
+  font: 400 12px/1.35 var(--titre);
+  transform: rotate(-7deg);
+  white-space: nowrap;
+}
+.objets {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--separation);
+  border-top: 0;
+  border-radius: 0 0 12px 12px;
+  background: var(--carte);
+}
+.objet {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 30px;
+  padding: 3px 10px;
+  border-top: 1px solid var(--releve);
+}
+.objet.fait .objet-nom {
+  color: var(--encre-douce);
+}
+.objet-nom {
+  flex: 1;
+}
+.case {
+  display: inline-flex;
+  width: 18px;
+  height: 18px;
+  border: 1.5px solid var(--contour);
+  border-radius: 5px;
+}
+.objet.fait .case {
+  border-color: var(--principal);
+  background: var(--principal);
+}
+.case svg {
+  width: 100%;
+  height: 100%;
+}
+.objet-qte {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.telephone {
+  flex: none;
+  width: 224px;
+  padding: 7px;
+  border-radius: 30px;
+  background: var(--nuit);
+  box-shadow: 0 18px 38px rgb(13 22 36 / 0.3);
+}
+.hero .telephone {
+  box-shadow:
+    0 0 0 1px #414e60,
+    0 18px 38px rgb(0 0 0 / 0.35);
+}
+.telephone .ecran {
+  height: 456px;
+  overflow: hidden;
+  padding: 16px 11px;
+  border-radius: 23px;
+}
+/* Une tablette garde toujours ses proportions (16:10) : son écran se dessine à 640 × 400, puis suit la largeur (hero.js). */
+.tablette-vue {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  border-radius: 14px;
+}
+.tablette-vue .ecran {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 640px;
+  height: 400px;
+  padding: 20px;
+  font-size: 15px;
+  transform: scale(var(--echelle, 1));
+  transform-origin: 0 0;
+}
+.tablette .categorie {
+  padding: 10px 11px;
+  margin-top: 8px;
+}
+.tablette .pave {
+  width: 38px;
+  height: 38px;
+}
+.tablette .tampon {
+  font-size: 13px;
+}
+.tablette {
+  padding: 11px;
+  border-radius: 24px;
+  background: var(--nuit);
+  box-shadow: 0 18px 40px rgb(26 38 60 / 0.2);
+}
+.ecran-large {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 14px;
+}
+.ecran-large > div:last-child .categorie:first-child {
+  margin-top: 0;
+}
+.reussite {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 14px;
+  font: 400 19px/1.15 var(--titre);
+}
+.reussite strong {
+  font-weight: 400;
+}
+.reussite svg {
+  flex: none;
+  width: 92px;
+  height: 92px;
+}
+.ecran-assistant {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
+}
+.ecran-assistant .voyage-titre {
+  font-size: 26px;
+}
+.paves-apercu {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.paves-apercu .faux-bouton {
+  margin-left: auto;
+}
+.champs {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+.champ {
+  display: grid;
+  padding: 8px 10px;
+  border: 1px solid var(--separation);
+  border-radius: 10px;
+  background: var(--carte);
+}
+.champ span,
+.champ-titre {
+  color: var(--encre-douce);
+}
+.champ-titre {
+  margin: 2px 0 0;
+}
+.puces {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.puce {
+  padding: 3px 11px;
+  border: 1px solid var(--contour);
+  border-radius: 999px;
+  background: var(--carte);
+}
+.puce.active {
+  border-color: var(--encre);
+  background: var(--encre);
+  color: #f4f2ea;
+}
+.faux-bouton {
+  padding: 7px 14px;
+  border-radius: 9px;
+  background: var(--principal);
+  color: #fff;
+  font-weight: 700;
+}

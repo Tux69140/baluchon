@@ -23,6 +23,8 @@ export default defineConfig({
   root: ICI,
   publicDir: join(ICI, 'public'),
   clearScreen: false,
+  // Plusieurs pages, sans repli sur l'accueil : une adresse absente répond 404, comme sur le serveur.
+  appType: 'mpa',
   css: { transformer: 'lightningcss', lightningcss: { targets: MOTEURS_ANCIENS } },
   server: { fs: { allow: [RACINE] } },
   build: {

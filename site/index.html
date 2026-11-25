@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Zou Baluchon : la liste de vos bagages, sans compte ni connexion</title>
+    <meta
+      name="description"
+      content="Zou Baluchon prépare la liste de vos bagages d’après votre voyage. Appli libre et gratuite pour Android et Linux, sans compte, sans publicité, qui fonctionne sans connexion."
+    />
+    <script type="module" src="./src/accueil/entree.js"></script>
+  </head>
+  <body class="accueil">
+    <header class="site-header sombre">
+      <div class="site-header-inner">
+        <a class="marque" href="/"><span data-dessin="baluchon-marque"></span><span>Zou Baluchon</span></a>
+        <nav aria-label="Navigation principale">
+          <a href="#marche">Comment ça marche</a><a href="/telecharger/">Télécharger</a
+          ><a href="#soutenir">Soutenir Zou Baluchon</a>
+        </nav>
+      </div>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="hero-grille">
+          <div class="hero-texte">
+            <h1>Le départ commence ici.</h1>
+            <p class="hero-lede">
+              Zou Baluchon prépare la liste de vos bagages d’après votre voyage : les dates, les voyageurs, le genre de
+              séjour. Il ne reste qu’à cocher.
+            </p>
+            <div class="hero-actions">
+              <a class="bouton principal" href="/telecharger/"
+                >Télécharger gratuitement <span aria-hidden="true">→</span></a
+              ><a class="bouton secondaire" href="#marche">Comment ça marche</a>
+            </div>
+            <p class="hero-note">Gratuit, libre, sans compte. Fonctionne sans connexion.</p>
+          </div>
+          <div class="scene">
+            <div class="scene-dessin" data-dessin="scene"></div>
+            <button class="rejouer" type="button">Rejouer l’animation</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="parcours" id="marche">
+        <div class="largeur">
+          <h2>Préparer son baluchon, en trois temps.</h2>
+          <ol class="etapes">
+            <li class="etape">
+              <div class="etape-texte">
+                <div class="etape-mascotte" data-dessin="baluchon-etincelles"></div>
+                <h3>Décrire le voyage.</h3>
+                <p>
+                  Les dates, qui part, le genre de séjour. Zou Baluchon compose la liste et calcule les quantités, par
+                  jour ou par personne.
+                </p>
+              </div>
+              <div class="etape-visuel" data-dessin="tablette-voyage"></div>
+            </li>
+            <li class="lien-chemin" aria-hidden="true" data-dessin="chemin-droite"></li>
+            <li class="etape inverse">
+              <div class="etape-texte">
+                <div class="etape-mascotte" data-dessin="baluchon-ravi"></div>
+                <h3>Cocher ce qui est dans le baluchon.</h3>
+                <p>Catégorie par catégorie, une touche par objet. Ce qui manque passe dans la liste des courses.</p>
+              </div>
+              <div class="etape-visuel" data-dessin="telephone-liste"></div>
+            </li>
+            <li class="lien-chemin" aria-hidden="true" data-dessin="chemin-gauche"></li>
+            <li class="etape">
+              <div class="etape-texte">
+                <div class="etape-mascotte" data-dessin="baluchon-file"></div>
+                <h3>Boucler, et partir.</h3>
+                <p>
+                  Une catégorie complète reçoit son tampon. Les plans changent ? Modifiez le voyage : Zou Baluchon dit
+                  ce qu’il faut ajouter ou sortir du baluchon.
+                </p>
+              </div>
+              <div class="etape-visuel" data-dessin="tablette-bouclee"></div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="chez-vous">
+        <div class="largeur chez-vous-grille">
+          <div class="scene-mascotte" data-dessin="baluchon-dort"></div>
+          <div class="chez-vous-texte">
+            <h2>Vos listes restent chez vous.</h2>
+            <p>
+              Pas de compte, pas de publicité, pas de mesure d’audience. Zou Baluchon fonctionne sans connexion, jusque
+              dans l’avion. Son code est libre : chacun peut le lire.
+            </p>
+            <a class="lien-texte" href="https://github.com/Tux69140/baluchon" target="_blank" rel="noopener"
+              >Voir le code source <span aria-hidden="true">→</span></a
+            >
+          </div>
+        </div>
+      </section>
+
+      <section class="installer" id="installer">
+        <div class="largeur installer-grille">
+          <div class="installer-texte">
+            <h2>Installer Zou Baluchon.</h2>
+            <p>Pour Android et Linux, bientôt pour Windows. Une fois installé, il fonctionne sans connexion.</p>
+          </div>
+          <div class="installer-actions">
+            <a class="bouton principal" href="/telecharger/" data-installer
+              >Télécharger <span aria-hidden="true">→</span></a
+            >
+            <a class="lien-texte" href="/telecharger/"
+              >Toutes les versions et l’aide à l’installation <span aria-hidden="true">→</span></a
+            >
+          </div>
+        </div>
+      </section>
+
+      <section class="soutenir" id="soutenir">
+        <div class="largeur soutenir-grille">
+          <div class="soutenir-texte">
+            <h2>Un don pour la route ?</h2>
+            <p>
+              Zou Baluchon est gratuit et le restera. S’il vous rend service, vous pouvez soutenir son développement.
+            </p>
+            <a
+              class="bouton secondaire"
+              href="https://www.paypal.com/donate/?hosted_button_id=4YHTM39MA8VPY"
+              target="_blank"
+              rel="noopener"
+              >Faire un don</a
+            >
+          </div>
+          <div class="scene-mascotte" data-dessin="baluchon-coeur"></div>
+        </div>
+      </section>
+    </main>
+    <div class="depart">
+      <span class="depart-texte">Bon voyage !</span><span class="depart-dessin" data-dessin="baluchon-file"></span>
+    </div>
+    <footer class="pied" data-pied-de-site>
+      <a href="/mentions-legales.html">Mentions légales</a> · <a href="/confidentialite.html">Confidentialité</a> ·
+      <a href="/conditions-utilisation.html">Conditions d’utilisation</a>
+    </footer>
+  </body>
+</html>

@@ -1,7 +1,8 @@
 // Site, pages légales (conception de la phase 16) : chacune a son titre, le pied commun, un lien vers les autres
 // pages légales ; aucun script en ligne (CSP) ; jamais « organiser » ni « planifier » un voyage (marque
 // « Cartable et Baluchon ») ; l'adresse e-mail se compose dans la page ; à 320 et 1440 px rien ne déborde ;
-// captures. Les conditions d'utilisation citent la GPL et le code source.
+// captures. La confidentialité parle du don (PayPal), de la recherche de mises à jour, des sauvegardes dans
+// Téléchargements et de la CNIL ; les conditions d'utilisation citent la GPL et le code source.
 import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { chromium } from 'playwright';
@@ -10,6 +11,11 @@ import { demarrerServeurSite } from './outils/serveur-site.mjs';
 
 const PAGES = [
   { chemin: 'mentions-legales', titre: 'Mentions légales', contient: ['o2switch', 'SIRET'] },
+  {
+    chemin: 'confidentialite',
+    titre: 'Confidentialité',
+    contient: ['PayPal', 'mise à jour', 'Téléchargements', 'CNIL', 'aucun cookie'],
+  },
   {
     chemin: 'conditions-utilisation',
     titre: 'Conditions d’utilisation',

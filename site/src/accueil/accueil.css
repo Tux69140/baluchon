@@ -1,0 +1,471 @@
+/* L'accueil (maquette acceptée le 2026-11-05) : mise en page, en-tête marine, haut de page, sections. Les
+   couleurs viennent de src/styles/jetons.css (site.css) ; l'appli dessinée est dans accueil-appli.css. */
+.accueil {
+  --nuit: #0d1624;
+  --titre: Baumans, 'Source Sans 3', sans-serif;
+  --texte: 'Source Sans 3', sans-serif;
+  --gouttiere: clamp(20px, calc(12vw - 72px), 160px);
+  --largeur: min(1600px, calc(100% - 2 * var(--gouttiere)));
+  --section: clamp(64px, 8vw, 128px);
+}
+html:has(.accueil) {
+  overflow-x: clip;
+  scroll-behavior: smooth;
+}
+body.accueil {
+  overflow-x: clip;
+  font: 400 18px/1.55 var(--texte);
+}
+body.accueil > main {
+  width: auto;
+  margin: 0;
+}
+/* Sans poids : les liens prennent la couleur du texte, sauf ceux qui portent la leur (.lien-texte, .bouton). */
+:where(.accueil) a {
+  color: inherit;
+}
+.accueil h1,
+.accueil h2,
+.accueil h3 {
+  margin: 0;
+  font-family: var(--titre);
+  font-weight: 400;
+  text-wrap: balance;
+}
+.accueil h1 {
+  font-size: clamp(2.6rem, 4.6vw, 5.5rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+.accueil h2 {
+  font-size: clamp(2rem, 3.5vw, 3.65rem);
+  line-height: 1.07;
+  letter-spacing: -0.015em;
+}
+.accueil h3 {
+  font-size: clamp(1.5rem, 2vw, 2rem);
+  line-height: 1.12;
+}
+.largeur {
+  width: var(--largeur);
+  margin: 0 auto;
+}
+.accueil .pied {
+  --pied-largeur: var(--largeur);
+}
+
+/* En-tête du site */
+.site-header {
+  background: var(--encre);
+  color: #f4f2ea;
+}
+.site-header-inner {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  width: var(--largeur);
+  min-height: 72px;
+  margin: 0 auto;
+}
+.marque {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  font: 400 1.3rem var(--titre);
+  text-decoration: none;
+}
+.marque svg {
+  width: 38px;
+  height: 38px;
+}
+.site-header nav {
+  display: flex;
+  gap: clamp(14px, 2.4vw, 34px);
+  margin-left: auto;
+  font-size: 0.98rem;
+  font-weight: 600;
+}
+
+.site-header nav a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  color: #d6dbe4;
+  text-decoration: none;
+}
+
+/* Le haut de page : la pile de valises et l'appli, côte à côte */
+.hero {
+  padding: clamp(32px, 4vw, 60px) 0 clamp(48px, 5vw, 80px);
+  background: var(--encre);
+  color: #f4f2ea;
+  overflow: clip;
+}
+.hero-grille {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: center;
+  column-gap: clamp(16px, 2vw, 28px);
+  width: var(--largeur);
+  margin: 0 auto;
+}
+.hero-texte {
+  grid-column: 1 / span 5;
+}
+/* La scène : la tablette derrière, la pile devant ; les deux suivent un peu la souris, en sens contraire (hero.js). */
+.scene {
+  --geste-x: 0;
+  --geste-y: 0;
+  grid-column: 6 / -1;
+  position: relative;
+  padding-bottom: clamp(70px, 7vw, 110px);
+}
+.scene .tablette {
+  width: 76%;
+  box-shadow:
+    0 0 0 1px #414e60,
+    0 18px 40px rgb(0 0 0 / 0.35);
+  transform: translate(calc(var(--geste-x) * -7px), calc(var(--geste-y) * -5px));
+  transition: transform 160ms ease-out;
+}
+.scene .pile {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 54%;
+  max-width: none;
+  transform: translate(calc(var(--geste-x) * 12px), calc(var(--geste-y) * 8px));
+  transition: transform 160ms ease-out;
+}
+.scene .pile-mascotte svg {
+  transform: rotate(calc(var(--geste-x) * 4deg));
+  transform-origin: 15% 87%;
+  transition: transform 160ms ease-out;
+}
+.ecran-hero-tete {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 12px;
+  align-items: end;
+}
+.ecran-hero-tete .sac {
+  margin: 0;
+}
+.ecran-hero .voyage-titre {
+  font-size: 28px;
+}
+.ecran-hero-liste .categorie {
+  padding: 17px 13px;
+  margin-top: 14px;
+}
+.ecran-hero-liste {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 0 10px;
+  margin-top: 4px;
+}
+.rejouer {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  min-height: 44px;
+  padding: 6px 14px;
+  border: 1px solid #7f8ba0;
+  border-radius: 10px;
+  background: transparent;
+  color: #f4f2ea;
+  font: 600 0.95rem var(--texte);
+  cursor: pointer;
+}
+.hero-lede {
+  max-width: 43ch;
+  margin: 28px 0 0;
+  color: #c9d0db;
+  font-size: clamp(1.125rem, 1.1rem + 0.45vw, 1.375rem);
+  line-height: 1.5;
+  text-wrap: pretty;
+}
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 34px;
+}
+.hero-note {
+  margin: 18px 0 0;
+  color: #c9d0db;
+  font-size: 1rem;
+}
+.accueil .bouton {
+  display: inline-flex;
+  min-height: 48px;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 11px 18px;
+  border: 1px solid var(--principal);
+  border-radius: 10px;
+  font-size: 1.02rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.bouton.principal {
+  background: var(--principal);
+  color: #fff;
+}
+.bouton.secondaire {
+  color: var(--principal);
+}
+.hero .bouton.principal {
+  border-color: var(--action-inverse);
+  background: var(--action-inverse);
+  color: var(--encre);
+}
+.hero .bouton.secondaire {
+  border-color: var(--action-inverse);
+  color: var(--action-inverse);
+}
+.lien-texte {
+  display: inline-flex;
+  gap: 8px;
+  min-height: 44px;
+  align-items: center;
+  color: var(--principal);
+  font-weight: 700;
+  text-underline-offset: 4px;
+}
+
+/* Comment ça marche : le Baluchon accompagne chaque étape, un chemin pointillé les relie */
+.parcours {
+  padding: var(--section) 0 calc(var(--section) * 0.7);
+}
+/* Pas de rangs d'oignons (règle de Paré) : sur la même grille de 12 colonnes, chaque section part d'un autre bord que ses voisines. */
+.parcours .largeur,
+.chez-vous-grille,
+.installer-grille,
+.soutenir-grille {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: center;
+  column-gap: clamp(16px, 2vw, 28px);
+}
+.parcours h2 {
+  grid-column: 3 / -1;
+}
+.etapes {
+  grid-column: 1 / -1;
+  margin: clamp(32px, 4vw, 56px) 0 0;
+  padding: 0;
+  list-style: none;
+}
+.etape {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  align-items: center;
+  column-gap: clamp(16px, 2vw, 28px);
+}
+.etape-texte {
+  grid-column: 1 / span 4;
+}
+.etape-visuel {
+  grid-column: 6 / span 6;
+  display: flex;
+  justify-content: center;
+}
+.etape-visuel .tablette {
+  width: 100%;
+}
+.etape.inverse .etape-texte {
+  grid-column: 8 / -1;
+  grid-row: 1;
+}
+.etape.inverse .etape-visuel {
+  grid-column: 2 / span 5;
+  grid-row: 1;
+}
+.etape:nth-child(5) .etape-visuel {
+  /* Une colonne avant le bord : le titre de l'étape 2, plus long que dans la maquette, va jusqu'au bord. */
+  grid-column: 7 / span 5;
+}
+.etape-mascotte {
+  width: clamp(84px, 8vw, 116px);
+  margin-bottom: 10px;
+}
+.etape-mascotte svg,
+.scene-mascotte svg,
+.depart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.etape p {
+  max-width: 42ch;
+  margin: 12px 0 0;
+  color: var(--encre-douce);
+}
+.lien-chemin {
+  height: clamp(48px, 7vw, 110px);
+  margin: 12px 0;
+}
+.chemin {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* Les sections suivantes */
+.chez-vous {
+  padding: var(--section) 0;
+  background: var(--actif);
+}
+.chez-vous-texte {
+  grid-column: 3 / span 6;
+  grid-row: 1;
+}
+.chez-vous .scene-mascotte {
+  grid-column: 9 / span 2;
+  grid-row: 1;
+  justify-self: center;
+}
+.chez-vous p,
+.soutenir p,
+.installer p {
+  max-width: 58ch;
+  margin: 16px 0 12px;
+  color: var(--encre-douce);
+}
+.scene-mascotte {
+  width: 100%;
+  max-width: 220px;
+}
+.installer {
+  padding: var(--section) 0 calc(var(--section) * 0.6);
+}
+.installer-texte {
+  grid-column: 1 / span 6;
+}
+.installer-actions {
+  grid-column: 8 / -1;
+  display: grid;
+  justify-items: start;
+  gap: 12px;
+}
+.soutenir {
+  padding: calc(var(--section) * 0.6) 0 var(--section);
+}
+.soutenir-texte {
+  grid-column: 6 / span 6;
+  grid-row: 1;
+}
+.soutenir .scene-mascotte {
+  grid-column: 4 / span 2;
+  grid-row: 1;
+  justify-self: center;
+}
+.soutenir .bouton {
+  margin-top: 6px;
+}
+
+/* Il s'en va, sur le bord du pied de site */
+.depart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  gap: 10px;
+  width: var(--largeur);
+  margin: 0 auto -6px;
+}
+.depart svg {
+  width: clamp(84px, 9vw, 120px);
+}
+.depart-texte {
+  margin-bottom: 30px;
+  font: 400 clamp(1.3rem, 2vw, 1.8rem) var(--titre);
+}
+
+@media (max-width: 900px) {
+  .hero-texte,
+  .scene {
+    grid-column: 1 / -1;
+  }
+  .scene {
+    margin-top: 40px;
+  }
+  .etape,
+  .etape.inverse {
+    display: block;
+  }
+  .parcours h2,
+  .chez-vous-texte,
+  .chez-vous .scene-mascotte,
+  .installer-texte,
+  .installer-actions,
+  .soutenir-texte,
+  .soutenir .scene-mascotte {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+  .parcours h2 {
+    padding-left: 8%;
+  }
+  .chez-vous-texte {
+    grid-column: 2 / span 8;
+    grid-row: 1;
+  }
+  .chez-vous .scene-mascotte {
+    grid-column: 10 / -1;
+    grid-row: 1;
+  }
+  .installer-actions {
+    margin-top: 20px;
+  }
+  .soutenir-texte {
+    grid-column: 4 / -1;
+    grid-row: 1;
+  }
+  .soutenir .scene-mascotte {
+    grid-column: 1 / span 3;
+    grid-row: 1;
+  }
+  .etape-visuel {
+    margin-top: 24px;
+  }
+  .lien-chemin {
+    height: 56px;
+  }
+  .site-header nav a:not(:nth-child(2)) {
+    display: none;
+  }
+}
+@media (max-width: 620px) {
+  .parcours h2 {
+    padding-left: 0;
+  }
+  .chez-vous-texte {
+    grid-column: 1 / span 9;
+  }
+  .soutenir-texte {
+    grid-column: 4 / -1;
+  }
+}
+@media (max-width: 560px) {
+  .scene {
+    padding-bottom: 0;
+  }
+  .scene .tablette {
+    width: 100%;
+  }
+  .scene .pile {
+    position: relative;
+    width: 84%;
+    margin: -24px 0 0 auto;
+  }
+  .rejouer {
+    position: static;
+    margin-top: 16px;
+  }
+  .rang {
+    gap: 8px;
+  }
+}

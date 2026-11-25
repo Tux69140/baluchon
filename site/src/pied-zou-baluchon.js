@@ -17,8 +17,10 @@ poserPied({
   engagement: 'Sans publicité ni mesure d’audience',
   version,
   liens: [
-    { texte: 'Télécharger', href: '/telecharger' },
+    { texte: 'Comment ça marche', href: '/#marche' },
+    { texte: 'Télécharger', href: '/telecharger/' },
     { texte: 'Notes de version', href: '/notes-de-version.html' },
+    { texte: 'Soutenir Zou Baluchon', href: '/#soutenir' },
     { texte: 'Code source (GitHub)', href: 'https://github.com/Tux69140/baluchon' },
   ],
   legal: [
