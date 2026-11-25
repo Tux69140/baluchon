@@ -3,7 +3,7 @@
 // - L'écran dit « Version 0.1.0 » (lue dans package.json), la licence GPL-3.0-or-later, Phosphor et Baumans,
 //   et la ligne « Traduction » (texte original en français) ; ni « GitHub » ni « BagPacker » dans la page.
 // - Les deux liens ouvrent le site par le navigateur du système (ici : window.open, espionné ; aucune requête
-//   ne quitte l'appli) : « Découvrir Bouclé » et « Nouvelles versions », aux adresses de la conception.
+//   ne quitte l'appli) : « Découvrir Zou Baluchon » et « Nouvelles versions », aux adresses de la conception.
 // - La touche retour (Android) ramène à l'accueil ; le menu ouvert sur l'écran marque « À propos » comme courant.
 // - Cibles de 44 px, pas de défilement de côté, rien sous les barres système, deux colonnes dès 900 px de
 //   large, clair et sombre ; captures a-propos-….
@@ -28,8 +28,8 @@ const fr = JSON.parse(await readFile(join(RACINE, 'src/i18n/fr.json'), 'utf8'));
 const { version } = JSON.parse(await readFile(join(RACINE, 'package.json'), 'utf8'));
 const A = fr.aPropos;
 const DONNEES = { toucheRetour: true, voyages: [] };
-const SITE = 'https://baluchon.biovibralyon.fr/';
-const VERSIONS = 'https://baluchon.biovibralyon.fr/telecharger';
+const SITE = 'https://zoubaluchon.biovibralyon.fr/';
+const VERSIONS = 'https://zoubaluchon.biovibralyon.fr/telecharger';
 const vu = e => JSON.stringify(e);
 const net = texte => texte.replace(/\s+/g, ' ');
 
@@ -179,7 +179,7 @@ async function essaiAdresseEtroite() {
     `360 px : l’adresse se coupe ailleurs qu’après « / » ${vu(lignes.lignes)}`,
   );
   juge.exige(
-    lignes.texte === 'baluchon.biovibralyon.fr/telecharger',
+    lignes.texte === 'zoubaluchon.biovibralyon.fr/telecharger',
     `360 px : texte de l’adresse ${vu(lignes.texte)}`,
   );
   await page.screenshot({ path: join(CAPTURES, 'a-propos-360.png'), fullPage: true });

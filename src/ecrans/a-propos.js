@@ -14,8 +14,8 @@ import { remplir } from '../i18n/traduction.js';
 // Les deux adresses du site, définies ici une seule fois (l'activité et la commande de l'appli refusent
 // tout ce qui ne commence pas par https://).
 const LIENS = [
-  { cle: 'decouvrir', adresse: 'https://baluchon.biovibralyon.fr/' },
-  { cle: 'versions', adresse: 'https://baluchon.biovibralyon.fr/telecharger' },
+  { cle: 'decouvrir', adresse: 'https://zoubaluchon.biovibralyon.fr/' },
+  { cle: 'versions', adresse: 'https://zoubaluchon.biovibralyon.fr/telecharger' },
 ];
 
 // L'adresse en clair sous le nom du lien : sans « https:// » ni « / » final.

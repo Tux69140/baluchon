@@ -39,13 +39,13 @@ mod tests {
 
     #[test]
     fn refuse_une_adresse_non_chiffree() {
-        assert!(ouvrir_avec("true", "http://baluchon.biovibralyon.fr/").is_err());
+        assert!(ouvrir_avec("true", "http://zoubaluchon.biovibralyon.fr/").is_err());
     }
 
     #[test]
     fn refuse_une_adresse_vide_ou_sans_schema() {
         assert!(ouvrir_avec("true", "").is_err());
-        assert!(ouvrir_avec("true", "baluchon.biovibralyon.fr").is_err());
+        assert!(ouvrir_avec("true", "zoubaluchon.biovibralyon.fr").is_err());
     }
 
     // Témoin positif : une adresse https:// lance bien le programme, qui reçoit exactement l'adresse
@@ -63,7 +63,11 @@ mod tests {
         )
         .unwrap();
         std::fs::set_permissions(&faux, std::fs::Permissions::from_mode(0o755)).unwrap();
-        ouvrir_avec(faux.to_str().unwrap(), "https://baluchon.biovibralyon.fr/").unwrap();
+        ouvrir_avec(
+            faux.to_str().unwrap(),
+            "https://zoubaluchon.biovibralyon.fr/",
+        )
+        .unwrap();
         for _ in 0..100 {
             if trace.exists() && std::fs::metadata(&trace).unwrap().len() > 0 {
                 break;
@@ -72,14 +76,14 @@ mod tests {
         }
         let recu = std::fs::read_to_string(&trace).unwrap();
         std::fs::remove_dir_all(&dossier).ok();
-        assert_eq!(recu, "https://baluchon.biovibralyon.fr/\n");
+        assert_eq!(recu, "https://zoubaluchon.biovibralyon.fr/\n");
     }
 
     #[test]
     fn echoue_si_le_programme_n_existe_pas() {
         assert!(ouvrir_avec(
             "programme-qui-n-existe-pas",
-            "https://baluchon.biovibralyon.fr/"
+            "https://zoubaluchon.biovibralyon.fr/"
         )
         .is_err());
     }

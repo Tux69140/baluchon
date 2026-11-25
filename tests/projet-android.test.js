@@ -1,10 +1,10 @@
 // Le projet Android est recréé par « tauri android init » (src-tauri/gen/, hors git) : nos retouches
 // vivent donc dans nos sources et y sont recopiées avant chaque construction. La garde compare le
 // projet Android à nos sources et refuse la construction au moindre écart.
-// - L'icône est celle de Bouclé, jamais celle de Tauri (recette du 6 octobre 2026).
+// - L'icône est celle de Zou Baluchon, jamais celle de Tauri (recette du 6 octobre 2026).
 // - L'activité principale recolore l'heure et la batterie quand le thème de l'appareil change
 //   pendant que l'appli est ouverte (recette du 6 octobre 2026 : elles restaient sombres sur fond sombre).
-// - Le socle Android de Tauri tire Jackson 2.15, qui exige Android 8 : Bouclé plantait à l'ouverture
+// - Le socle Android de Tauri tire Jackson 2.15, qui exige Android 8 : Zou Baluchon plantait à l'ouverture
 //   sur un téléphone Android 7.1 (java.lang.BootstrapMethodError introuvable, 24 octobre 2026). Le
 //   projet impose une version d'avant ce relèvement.
 import { test } from 'node:test';
@@ -298,7 +298,7 @@ test('le projet Android signe la version finale avec keystore.properties, une se
   }));
 
 // « tauri android init » n'écrit le nom qu'à la création du projet : un projet déjà là garderait l'ancien.
-test('l’icône Android porte le nom Bouclé, même dans un projet créé avant le changement de nom', () =>
+test('l’icône Android porte le nom Zou Baluchon, même dans un projet créé avant le changement de nom', () =>
   avecProjet(
     { ...SOURCES, [`${GEN}/res/values/strings.xml`]: '<string name="app_name">"Baluchon"</string>' },
     async racine => {
@@ -307,13 +307,13 @@ test('l’icône Android porte le nom Bouclé, même dans un projet créé avant
       await copierPersonnalisations(racine);
       assert.deepEqual(await verifierPersonnalisations(racine), []);
       const strings = await readFile(new URL(`../${NOS_TEXTES}/values/strings.xml`, import.meta.url), 'utf8');
-      assert.match(strings, /<string name="app_name">Bouclé<\/string>/);
-      assert.match(strings, /<string name="main_activity_title">Bouclé<\/string>/);
+      assert.match(strings, /<string name="app_name">Zou Baluchon<\/string>/);
+      assert.match(strings, /<string name="main_activity_title">Zou Baluchon<\/string>/);
     },
   ));
 
 // L'essai (identifiant « .essai ») s'installe à côté de la vraie appli : il porte son propre nom.
-test('l’essai Android porte le nom « Bouclé essai » et un identifiant à part', () =>
+test('l’essai Android porte le nom « Zou Baluchon essai » et un identifiant à part', () =>
   avecProjet(SOURCES, async racine => {
     const { readFile } = await import('node:fs/promises');
     const fautes = (await verifierPersonnalisations(racine)).join('\n');
@@ -323,8 +323,8 @@ test('l’essai Android porte le nom « Bouclé essai » et un identifiant à pa
     await copierPersonnalisations(racine);
     const copie = await readFile(join(racine, 'src-tauri/gen/android/app/src/debug/res/values/strings.xml'), 'utf8');
     assert.equal(copie, '<resources/>');
-    assert.match(strings, /<string name="app_name">Bouclé essai<\/string>/);
-    assert.match(strings, /<string name="main_activity_title">Bouclé essai<\/string>/);
+    assert.match(strings, /<string name="app_name">Zou Baluchon essai<\/string>/);
+    assert.match(strings, /<string name="main_activity_title">Zou Baluchon essai<\/string>/);
     const conf = JSON.parse(await readFile(new URL('../src-tauri/tauri.conf.json', import.meta.url), 'utf8'));
     assert.equal(conf.bundle.android.debugApplicationIdSuffix, '.essai');
   }));

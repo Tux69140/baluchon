@@ -6,7 +6,7 @@ import assert from 'node:assert/strict';
 import { ouvrirLienTauri } from '../src/stockage/tauri.js';
 import { creerStockageNavigateur } from '../src/stockage/navigateur.js';
 
-const ADRESSE = 'https://baluchon.biovibralyon.fr/telecharger';
+const ADRESSE = 'https://zoubaluchon.biovibralyon.fr/telecharger';
 
 test('sous Android, l’activité ouvre l’adresse', async () => {
   const appels = [];

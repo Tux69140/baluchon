@@ -1,4 +1,4 @@
-# Recette de Bouclé
+# Recette de Zou Baluchon
 
 Tableau à remplir à la main pendant l'essai de la version signée. Une ligne par histoire d'utilisateur du PRD (`docs/PRD.md`). L'US-8 a été retirée le 2026-10-26 : elle n'a pas de ligne.
 

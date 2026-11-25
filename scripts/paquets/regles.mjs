@@ -50,12 +50,12 @@ export function codeVersionAndroid(version, architecture) {
 }
 
 const NOMS = {
-  android: v => `boucle-${v}.apk`,
-  'android-anciens': v => `boucle-${v}-anciens-appareils.apk`,
-  deb: v => `boucle-${v}-amd64.deb`,
-  rpm: v => `boucle-${v}.x86_64.rpm`,
-  appimage: v => `boucle-${v}-x86_64.AppImage`,
-  windows: v => `boucle-${v}-x64-setup.exe`,
+  android: v => `zou-baluchon-${v}.apk`,
+  'android-anciens': v => `zou-baluchon-${v}-anciens-appareils.apk`,
+  deb: v => `zou-baluchon-${v}-amd64.deb`,
+  rpm: v => `zou-baluchon-${v}.x86_64.rpm`,
+  appimage: v => `zou-baluchon-${v}-x86_64.AppImage`,
+  windows: v => `zou-baluchon-${v}-x64-setup.exe`,
 };
 
 export function nomPaquet(version, sorte) {

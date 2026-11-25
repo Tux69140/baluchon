@@ -1,4 +1,4 @@
-# AGENTS.md — Bouclé
+# AGENTS.md — Zou Baluchon
 
 Ces règles s'appliquent à tout agent IA intervenant dans ce dossier. Elles complètent les éventuelles règles plus précises présentes dans un sous-dossier ; ces dernières priment dans leur périmètre.
 
@@ -14,7 +14,7 @@ Ces règles s'appliquent à tout agent IA intervenant dans ce dossier. Elles com
 - Avant toute modification, lire les documents produit pertinents (`docs/PRD.md`, `docs/PLAN.md`, `docs/DESIGN.md` dès qu'ils existent).
 - En cas de contradiction entre les documents, signaler le point au chef de projet et demander une décision avant de choisir. Ne pas déduire une nouvelle règle produit.
 - Ne modifier que ce qui est explicitement demandé. Toute conséquence connexe — interface, comportement, données, format de sauvegarde, autres appareils — doit être soumise à approbation avant application.
-- `apk/` contient l'APK de l'appli BagPacker d'origine (propriétaire, Nils Egbers) : matériau d'étude seulement. Ne jamais en copier de texte, d'image ni de code dans Bouclé.
+- `apk/` contient l'APK de l'appli BagPacker d'origine (propriétaire, Nils Egbers) : matériau d'étude seulement. Ne jamais en copier de texte, d'image ni de code dans Zou Baluchon.
 
 ## Méthode de travail : TDD obligatoire
 
@@ -48,7 +48,7 @@ Le code doit pouvoir être repris dans plusieurs années, par un autre agent ou 
 - Préserver les données locales : aucune suppression définitive, migration, restauration qui remplace des données, ni écrasement de sauvegarde sans confirmation explicite et vérification préalable.
 - Les sauvegardes et exports doivent rester récupérables. Une erreur de stockage ou d'import ne doit jamais faire perdre le dernier état local valide.
 - Ne jamais inscrire de secret, mot de passe, jeton ou adresse privée dans le code, les journaux, les tests ou les exports.
-- Bouclé fonctionne entièrement hors ligne, sans traceur. Ne jamais ajouter d'échange de données extérieur sans décision du chef de projet.
+- Zou Baluchon fonctionne entièrement hors ligne, sans traceur. Ne jamais ajouter d'échange de données extérieur sans décision du chef de projet.
 - Ne pas modifier à la main les fichiers Android générés ou les éléments de construction dérivés, sauf demande explicite. Préférer les sources et scripts reproductibles.
 
 ## Rythme de travail (tâches parallèles ou sous-agents)

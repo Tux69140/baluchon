@@ -1,4 +1,4 @@
-# Plan : Bouclé
+# Plan : Zou Baluchon
 
 > PRD source : `docs/PRD.md` (validé le 2026-10-06) ; design : `docs/DESIGN.md`.
 
@@ -47,7 +47,7 @@ Décisions durables qui s'appliquent à toutes les phases :
 
 ### Ce qu'on livre
 
-Bouclé s'ouvre sur Debian et sur la tablette Android. Il affiche l'écran Voyages vide, avec la mascotte et l'invitation « Créez votre premier voyage ». Cet écran est lu depuis la base locale, qui ne contient aucun voyage. Le thème clair ou sombre suit l'appareil, les polices sont intégrées et tous les textes viennent du fichier de traduction français. Les contrôles automatiques de qualité tournent, et le premier test d'écran passe.
+Zou Baluchon s'ouvre sur Debian et sur la tablette Android. Il affiche l'écran Voyages vide, avec la mascotte et l'invitation « Créez votre premier voyage ». Cet écran est lu depuis la base locale, qui ne contient aucun voyage. Le thème clair ou sombre suit l'appareil, les polices sont intégrées et tous les textes viennent du fichier de traduction français. Les contrôles automatiques de qualité tournent, et le premier test d'écran passe.
 
 ### Critères d'acceptation
 
@@ -381,19 +381,19 @@ La disposition grand écran du voyage et de la Bibliothèque (trois colonnes ou 
 
 ### Ce qu'on livre
 
-Un paquet Android signé (tablette et téléphone) et les paquets Debian, rpm, appimage et windows sont construits par des scripts reproductibles. La clé de signature est conservée en lieu sûr. On fait une recette complète en mode avion, puis le couple prépare son prochain voyage réel avec Bouclé. La construction et la diffusion n'ont lieu que sur demande explicite du chef de projet.
+Un paquet Android signé (tablette et téléphone) et les paquets Debian, rpm, appimage et windows sont construits par des scripts reproductibles. La clé de signature est conservée en lieu sûr. On fait une recette complète en mode avion, puis le couple prépare son prochain voyage réel avec Zou Baluchon. La construction et la diffusion n'ont lieu que sur demande explicite du chef de projet.
 
 ### Critères d'acceptation
 
 - [ ] En mode avion, toutes les user stories s'exécutent sans erreur (critère de succès 6).
 - [ ] Une mise à jour installée par-dessus une version précédente conserve toutes les données.
-- [ ] La clé de signature est sauvegardée hors de l'ordinateur de travail, et le chef de projet sait où.
-- [ ] Le prochain voyage réel est préparé entièrement avec Bouclé, et BagPacker est désinstallé (critère de succès 7).
+- [x] La clé de signature est sauvegardée hors de l'ordinateur de travail, et le chef de projet sait où.
+- [/] Le prochain voyage réel est préparé entièrement avec Zou Baluchon, et BagPacker est désinstallé (critère de succès 7).
 
 ### À traiter (constaté le 2026-10-31, pendant la phase 12)
 
 - L'ancienne tablette Samsung SM-T550 (Android 7.1) n'accepte que les applis 32 bits, alors que la version d'essai n'est construite qu'en 64 bits : décider des appareils visés et des paquets (un paquet par type d'appareil, ou un paquet commun plus lourd).
-- Sur cette tablette, Bouclé (construit aussi en 32 bits pour l'essai) n'ouvre pas sa base au premier lancement : « Vos voyages n'ont pas pu être lus » ; le journal dit que la base n'a jamais été prête. Il faut fermer et relancer l'appli pour atteindre le menu. L'ASUS, lui aussi sous Android 7 mais en 64 bits, n'a pas le défaut.
+- Sur cette tablette, Zou Baluchon (construit aussi en 32 bits pour l'essai) n'ouvre pas sa base au premier lancement : « Vos voyages n'ont pas pu être lus » ; le journal dit que la base n'a jamais été prête. Il faut fermer et relancer l'appli pour atteindre le menu. L'ASUS, lui aussi sous Android 7 mais en 64 bits, n'a pas le défaut.
 - Réglé le 2026-11-03 (essai jetable, conception `docs/superpowers/specs/2026-11-03-phase-15-paquets-vrai-voyage-design.md`) : deux paquets Android, un normal en 64 bits (7 Mo) et un de secours pour les anciens appareils en 32 bits (5,5 Mo) ; le défaut de démarrage ne se reproduit pas avec la version finale, mais son erreur sera écrite dans le journal et l'ouverture retentée.
 
 ## Bloquée par
@@ -409,11 +409,11 @@ Un paquet Android signé (tablette et téléphone) et les paquets Debian, rpm, a
 
 ### Ce qu'on livre
 
-Les deux pages web, présentation (https://baluchon.biovibralyon.fr/) et téléchargement (https://baluchon.biovibralyon.fr/telecharger), avec le lien vers le code source (renvoyées ici depuis la phase 15, décision du chef de projet, 2026-11-03). « À propos » gagne un lien « Faire un don » qui ouvre dans le navigateur la page de dons du chef de projet ; la page web de présentation propose le même don. Le service de paiement (Stripe, PayPal, Liberapay…) se choisit à la conception de la phase. L'appli reste hors ligne et sans traceur : rien ne se connecte tant qu'on n'appuie pas sur le lien. Une future version pour le Play Store, dont les règles interdisent souvent les liens de paiement vers l'extérieur, pourra être livrée sans ce lien : on le décidera au moment de publier là-bas.
+Les deux pages web, présentation (https://zoubaluchon.biovibralyon.fr/) et téléchargement (https://zoubaluchon.biovibralyon.fr/telecharger), avec le lien vers le code source (renvoyées ici depuis la phase 15, décision du chef de projet, 2026-11-03). « À propos » gagne un lien « Faire un don » qui ouvre dans le navigateur la page de dons du chef de projet ; la page web de présentation propose le même don. Le service de paiement (Stripe, PayPal, Liberapay…) se choisit à la conception de la phase. L'appli reste hors ligne et sans traceur : rien ne se connecte tant qu'on n'appuie pas sur le lien. Une future version pour le Play Store, dont les règles interdisent souvent les liens de paiement vers l'extérieur, pourra être livrée sans ce lien : on le décidera au moment de publier là-bas.
 
 ### Critères d'acceptation
 
-- [ ] Les liens « Découvrir Bouclé » et « Nouvelles versions » d'« À propos » mènent à ces deux pages, et la page de téléchargement propose les paquets de la phase 15.
+- [ ] Les liens « Découvrir Zou Baluchon » et « Nouvelles versions » d'« À propos » mènent à ces deux pages, et la page de téléchargement propose les paquets de la phase 15.
 - [ ] « Faire un don » ouvre la page de dons dans le navigateur, sur ordinateur comme sur Android.
 - [ ] La page web de présentation propose le même don.
 - [ ] Le texte du lien vient du fichier de langue et peut être traduit.

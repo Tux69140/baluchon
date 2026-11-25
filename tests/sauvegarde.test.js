@@ -23,20 +23,23 @@ const fichier = (retouche = () => {}) => {
 const raison = texte => lireSauvegarde(texte).raison;
 
 test('le nom du fichier porte la date et l’heure locales', () => {
-  assert.equal(nomDeSauvegarde(new Date('2026-10-31T18:40:12')), 'boucle-2026-10-31-18h40.json');
-  assert.equal(nomDeSauvegarde(new Date('2026-01-05T07:03')), 'boucle-2026-01-05-07h03.json');
+  assert.equal(nomDeSauvegarde(new Date('2026-10-31T18:40:12')), 'zou-baluchon-2026-10-31-18h40.json');
+  assert.equal(nomDeSauvegarde(new Date('2026-01-05T07:03')), 'zou-baluchon-2026-01-05-07h03.json');
 });
 
 test('le nom du fichier prévoit le doublon et l’avant-restauration', () => {
   const d = new Date('2026-10-31T18:40:12');
-  assert.equal(nomDeSauvegarde(d, { numero: 2 }), 'boucle-2026-10-31-18h40-2.json');
-  assert.equal(nomDeSauvegarde(d, { avantRestauration: true }), 'boucle-avant-restauration-2026-10-31-18h40.json');
+  assert.equal(nomDeSauvegarde(d, { numero: 2 }), 'zou-baluchon-2026-10-31-18h40-2.json');
+  assert.equal(
+    nomDeSauvegarde(d, { avantRestauration: true }),
+    'zou-baluchon-avant-restauration-2026-10-31-18h40.json',
+  );
 });
 
 test('un numéro de doublon de 1 ou de 0 ne met pas de suffixe', () => {
   const d = new Date('2026-10-31T18:40:12');
-  assert.equal(nomDeSauvegarde(d, { numero: 1 }), 'boucle-2026-10-31-18h40.json');
-  assert.equal(nomDeSauvegarde(d, { numero: 0 }), 'boucle-2026-10-31-18h40.json');
+  assert.equal(nomDeSauvegarde(d, { numero: 1 }), 'zou-baluchon-2026-10-31-18h40.json');
+  assert.equal(nomDeSauvegarde(d, { numero: 0 }), 'zou-baluchon-2026-10-31-18h40.json');
 });
 
 test('une sauvegarde construite est relue à l’identique', () => {

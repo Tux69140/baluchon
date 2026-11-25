@@ -5,6 +5,6 @@ Comment={{comment}}
 {{/if}}
 Exec={{exec}}
 Icon={{icon}}
-Name=Bouclé
+Name=Zou Baluchon
 Terminal=false
 Type=Application

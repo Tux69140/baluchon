@@ -1,6 +1,6 @@
 {
   "appli": {
-    "nom": "Bouclé"
+    "nom": "Zou Baluchon"
   },
   "voyage": {
     "introuvableTitre": "Voyage introuvable",
@@ -171,7 +171,7 @@
     "details": "{periode} · {voyageurs}",
     "vide": {
       "titre": "Créez votre premier voyage",
-      "texte": "Dites où et quand vous partez : Bouclé prépare la liste de vos bagages."
+      "texte": "Dites où et quand vous partez : Zou Baluchon prépare la liste de vos bagages."
     }
   },
   "dates": {
@@ -283,7 +283,7 @@
     }
   },
   "erreurs": {
-    "lecture": "Vos voyages n’ont pas pu être lus. Rien n’a été modifié ; fermez puis rouvrez Bouclé."
+    "lecture": "Vos voyages n’ont pas pu être lus. Rien n’a été modifié ; fermez puis rouvrez Zou Baluchon."
   },
   "depart": {
     "groupes": {
@@ -906,12 +906,12 @@
   },
   "aPropos": {
     "titre": "À propos",
-    "nom": "Bouclé",
+    "nom": "Zou Baluchon",
     "version": "Version {version}",
     "slogan": "Listes de bagages, libre et hors ligne.",
     "liens": "Sur le web",
     "bref": "Bon à savoir",
-    "decouvrir": { "titre": "Découvrir Bouclé" },
+    "decouvrir": { "titre": "Découvrir Zou Baluchon" },
     "versions": { "titre": "Nouvelles versions" },
     "lienAria": "{titre}, {adresse}, {navigateur}",
     "navigateur": "ouvre le navigateur",
@@ -921,7 +921,7 @@
     },
     "horsLigne": {
       "titre": "Hors ligne, sans traceur",
-      "texte": "Vos voyages et votre bibliothèque restent sur cet appareil : Bouclé n’envoie rien, à personne."
+      "texte": "Vos voyages et votre bibliothèque restent sur cet appareil : Zou Baluchon n’envoie rien, à personne."
     },
     "traduction": { "titre": "Traduction", "texte": "Texte original en français." },
     "credits": {
@@ -957,8 +957,8 @@
       "compris": "Compris",
       "autorisation": {
         "titre": "Accès aux fichiers refusé",
-        "texte": "Sans votre autorisation, Bouclé ne peut rien déposer dans Téléchargements : aucun fichier n’a été écrit.",
-        "comment": "Touchez de nouveau « Sauvegarder » et acceptez la demande d’Android. Si elle ne s’affiche plus : Paramètres d’Android, Applications, Bouclé, Autorisations, puis Stockage."
+        "texte": "Sans votre autorisation, Zou Baluchon ne peut rien déposer dans Téléchargements : aucun fichier n’a été écrit.",
+        "comment": "Touchez de nouveau « Sauvegarder » et acceptez la demande d’Android. Si elle ne s’affiche plus : Paramètres d’Android, Applications, Zou Baluchon, Autorisations, puis Stockage."
       },
       "restauration": {
         "titre": "Restaurer la sauvegarde du {date} ?",
@@ -972,11 +972,11 @@
         "refus": {
           "titre": "Restauration impossible",
           "abime": "Ce fichier est abîmé ou incomplet.",
-          "format": "Ce fichier n’est pas une sauvegarde de Bouclé.",
-          "version": "Cette sauvegarde vient d’une version plus récente de Bouclé. Mettez l’appli à jour pour la restaurer.",
+          "format": "Ce fichier n’est pas une sauvegarde de Zou Baluchon.",
+          "version": "Cette sauvegarde vient d’une version plus récente de Zou Baluchon. Mettez l’appli à jour pour la restaurer.",
           "rien": "Rien n’a été modifié."
         },
-        "autorisationComment": "Touchez de nouveau « Restaurer une sauvegarde… » et acceptez la demande d’Android. Si elle ne s’affiche plus : Paramètres d’Android, Applications, Bouclé, Autorisations, puis Stockage.",
+        "autorisationComment": "Touchez de nouveau « Restaurer une sauvegarde… » et acceptez la demande d’Android. Si elle ne s’affiche plus : Paramètres d’Android, Applications, Zou Baluchon, Autorisations, puis Stockage.",
         "refusee": "Rien n’a été remplacé.",
         "panne": {
           "titre": "La restauration n’a pas abouti",

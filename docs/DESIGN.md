@@ -1,4 +1,4 @@
-# Design System — Bouclé
+# Design System — Zou Baluchon
 
 ## Product Context
 - **Quoi** : appli libre et hors ligne de listes de bagages, générées depuis une bibliothèque de catégories et d'objets modèles entièrement configurable.
@@ -42,7 +42,7 @@
 - **Pavés de catégorie** : graisse Duotone, à l'encre marine. Le second ton (l'encre en transparence) teinte la couleur du pavé et donne du relief, contre l'effet « plat » de la graisse simple.
 - **Interface** (retour, − / +, ⓘ, panier, chevrons…) : graisse Bold, à l'encre ou à l'encre douce.
 - **Catalogue de catégorie** : environ 80 pictos de voyage, avec une recherche par mot, proposés avec les 8 couleurs de catégorie à la création ou à la modification d'une catégorie.
-- **Création maison** : seul le Baluchon (logo, icône de l'appli, mascotte des écrans vides et des réussites) est dessiné pour Bouclé. Un picto absent de Phosphor se dessine sur sa grille (24 px), dans son style.
+- **Création maison** : seul le Baluchon (logo, icône de l'appli, mascotte des écrans vides et des réussites) est dessiné pour Zou Baluchon. Un picto absent de Phosphor se dessine sur sa grille (24 px), dans son style.
 
 ## Spacing
 - **Base** : 8px
@@ -86,3 +86,4 @@
 | 2026-10-31 | Maquette de la phase 12 validée (`docs/maquettes/reglages/`, servie par `pnpm dev`) : sous Bibliothèque et Étiquettes, blocs « Thème » et « Sauvegarde » titrés en Baumans, cartes au cadre de la liste ; dès 700 px, deux colonnes égales (aide \| segments Appareil · Clair · Sombre ; « Sauvegarder » vert et « Dernière sauvegarde : … » \| « Restaurer une sauvegarde… » au bord, trait vertical entre les deux) ; bandeau du bas sans bouton après une sauvegarde ; confirmation « Garder mes données » / « Restaurer » (rouge) ; refus, accès refusé et panne en fenêtre à un bouton vert « Compris » ; retour à Mes voyages avec bandeau après restauration | Validé par le chef de projet le 2026-10-31 sans changement (« parfait ») ; détail dans `docs/superpowers/specs/2026-10-31-phase-12-reglages-sauvegarde-design.md`. |
 | 2026-11-01 | Maquette de la phase 13 validée (`docs/maquettes/bibliotheque-depart/`, servie par `pnpm dev`, thème clair seulement) : « Voyageurs » devient trois compteurs Femmes, Hommes, Enfants en liste encadrée (côte à côte dès 540 px), total au bout de la légende, ligne de message réservée (« Ajoutez au moins une personne. » rouge ; « au plus 20 » gris) ; fiche d'objet modèle : Fixe \| Par jour \| Par nuit \| Par semaine, bloc « Pour qui » (Tous \| Adultes \| Femmes \| Hommes \| Enfants, puis « Par … » \| « Partagé »), encadré résumé + exemple ; résumés « 1 par enfant », « 5 par semaine, partagé », « 4, partagé entre les adultes » ; composition détaillée dans l'aperçu, l'en-tête et « Changements » (puce « 1 enfant de plus »), total sur les cartes ; écran « À propos » (mascotte, version, « Sur le web », « Bon à savoir », deux colonnes dès 900 px) | Validé par le chef de projet le 2026-11-01 sans changement ; les maquettes se font désormais dans un seul thème ; détail dans `docs/superpowers/specs/2026-11-01-phase-13-bibliotheque-traduisible-design.md`. |
 | 2026-11-06 | L'appli s'appelle Bouclé (décision du chef de projet : deux applis Baluchon existaient déjà). Le Baluchon reste la mascotte et « baluchon » remplace « sac » pour ce qu'on prépare. Le site est dispensé de la règle qui réserve la mascotte aux écrans vides et aux réussites ; l'appli la garde. |
+| 2026-11-25 | Bouclé écarté par le chef de projet (« on perd la note légère du baluchon ») : l'appli s'appelle Zou Baluchon. Le tampon « Bouclé ! » et le bandeau « Baluchon bouclé » restent : ils disent que tout est rangé, pas le nom de l'appli. |

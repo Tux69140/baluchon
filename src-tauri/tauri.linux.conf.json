@@ -2,8 +2,8 @@
   "productName": "Baluchon",
   "bundle": {
     "linux": {
-      "deb": { "desktopTemplate": "linux/boucle.desktop" },
-      "rpm": { "desktopTemplate": "linux/boucle.desktop" }
+      "deb": { "desktopTemplate": "linux/zou-baluchon.desktop" },
+      "rpm": { "desktopTemplate": "linux/zou-baluchon.desktop" }
     }
   }
 }
