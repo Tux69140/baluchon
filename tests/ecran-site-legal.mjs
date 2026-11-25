@@ -56,9 +56,16 @@ try {
         enLigne: [...document.scripts].filter(s => !s.src).length,
         email: document.querySelector('.email-link')?.getAttribute('href') ?? '',
         cassees: [...document.images].filter(i => !i.complete || i.naturalWidth === 0).length,
+        petits: [...document.querySelectorAll('a, button, summary')]
+          .filter(e => e.getClientRects().length && !e.closest('main p, main li > span'))
+          .filter(e => e.getBoundingClientRect().height < 44)
+          .map(e => e.textContent.trim().slice(0, 40)),
       }));
       juge.exige(mesure.enLigne === 0, `${quoi} : ${mesure.enLigne} script(s) en ligne`);
       juge.exige(mesure.email === 'mailto:stephane@biovibralyon.fr', `${quoi} : adresse e-mail « ${mesure.email} »`);
+      // Sur mobile (au doigt), 44 px pour tout lien ou bouton, pied commun compris.
+      if (largeur < 1000)
+        juge.exige(mesure.petits.length === 0, `${quoi} : moins de 44 px : ${mesure.petits.join(', ')}`);
       juge.exige(mesure.large <= largeur, `${quoi} : la page déborde de côté (${mesure.large} px)`);
       juge.exige(mesure.cassees === 0, `${quoi} : ${mesure.cassees} image(s) introuvable(s)`);
       juge.exige(fautes.length === 0, `${quoi} : ${fautes.join(' | ')}`);

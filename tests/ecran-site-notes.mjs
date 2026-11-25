@@ -40,7 +40,14 @@ try {
     const mesure = await page.evaluate(() => ({
       large: document.documentElement.scrollWidth,
       cassees: [...document.images].filter(i => !i.complete || i.naturalWidth === 0).length,
+      petits: [...document.querySelectorAll('a, button, summary')]
+        .filter(e => e.getClientRects().length && !e.closest('main p, main li > span'))
+        .filter(e => e.getBoundingClientRect().height < 44)
+        .map(e => e.textContent.trim().slice(0, 40)),
     }));
+    // Sur mobile (au doigt), 44 px pour tout lien ou bouton, pied commun compris.
+    if (largeur < 1000)
+      juge.exige(mesure.petits.length === 0, `${largeur} px : moins de 44 px : ${mesure.petits.join(', ')}`);
     juge.exige(mesure.large <= largeur, `${largeur} px : la page déborde de côté (${mesure.large} px)`);
     juge.exige(mesure.cassees === 0, `${largeur} px : ${mesure.cassees} image(s) introuvable(s)`);
     juge.exige(fautes.length === 0, `${largeur} px : ${fautes.join(' | ')}`);

@@ -8,8 +8,8 @@
 // - Fiche absente (404) ou cassée : « Téléchargements momentanément indisponibles. », aucun bouton de
 //   téléchargement, étapes toujours lisibles.
 // - Linux : trois boutons, .deb, .rpm, AppImage. Les empreintes des fichiers en bas de page.
-// - À 320, 412 et 1440 px : rien ne déborde de côté, chaque commande fait au moins 44 px de haut (sauf un lien
-//   dans un texte courant, et le pied commun, recopié de Paré) ; captures site-telecharger-<largeur>.png.
+// - À 320, 412 et 1440 px : rien ne déborde de côté ; sur mobile (320, 412), chaque commande fait au moins 44 px
+//   de haut (sauf un lien dans un texte courant), pied commun compris ; captures site-telecharger-<largeur>.png.
 import { mkdir } from 'node:fs/promises';
 import { join } from 'node:path';
 import { chromium } from 'playwright';
@@ -194,7 +194,7 @@ try {
     const { contexte, page } = await ouvrir({ ua, largeur, hauteur, tactile: largeur < 1000 });
     const mesure = await page.evaluate(() => {
       const visibles = [...document.querySelectorAll('a, button, summary')].filter(
-        e => e.getClientRects().length && !e.closest('p, li > span, .pied'),
+        e => e.getClientRects().length && !e.closest('main p, main li > span'),
       );
       return {
         large: document.documentElement.scrollWidth,
@@ -208,7 +208,12 @@ try {
     );
     juge.exige(cassees.length === 0, `${largeur} px : images introuvables : ${cassees.join(', ')}`);
     juge.exige(mesure.large <= largeur, `${largeur} px : la page déborde de côté (${mesure.large} px)`);
-    juge.exige(mesure.petits.length === 0, `${largeur} px : commandes de moins de 44 px : ${mesure.petits.join(', ')}`);
+    // Sur mobile (au doigt), 44 px pour tout, pied commun compris ; à la souris, le pied garde ses 32 px.
+    if (largeur < 1000)
+      juge.exige(
+        mesure.petits.length === 0,
+        `${largeur} px : commandes de moins de 44 px : ${mesure.petits.join(', ')}`,
+      );
     await page.screenshot({ path: join(dossier, `site-telecharger-${largeur}.png`), fullPage: true });
     await contexte.close();
   }
