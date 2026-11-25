@@ -16,6 +16,7 @@
     "bureau": "tauri dev --config src-tauri/tauri.essai.conf.json",
     "paquets": "node scripts/paquets/fabriquer.mjs",
     "paquets:windows": "node scripts/paquets/windows.mjs",
+    "fiche-version": "node scripts/paquets/fiche-version.mjs",
     "test": "node --test tests/*.test.js",
     "test:ecrans": "node tests/ecrans.mjs",
     "test:base": "cargo test --manifest-path src-tauri/Cargo.toml --quiet",

@@ -105,6 +105,16 @@ explorer artifacts
 
 Comme l'installateur n'est pas signé, Windows peut afficher un avertissement : « Informations complémentaires », puis « Exécuter quand même ».
 
+## La fiche de version : `pnpm fiche-version`
+
+La page « Télécharger » du site lit une petite fiche, `versions.json`, qui annonce la version, la date, et pour chaque paquet son nom, sa taille et son empreinte. Une fois tous les paquets de la version réunis dans `artifacts/` (Windows compris, s'il a été fabriqué), lancer :
+
+```bash
+pnpm fiche-version
+```
+
+Elle écrit `artifacts/versions.json` et dit quels paquets elle a trouvés. Un paquet absent est annoncé comme tel : la page le signale à sa place, sans bouton (« Bientôt disponible pour Windows. » pour l'installateur Windows). La relancer après avoir ajouté un paquet (par exemple l'installateur Windows, fabriqué plus tard). La fiche se dépose sur le site avec les paquets, dans le dossier `telechargements/`, **en dernier**, une fois les paquets en place : sinon la page proposerait un fichier pas encore arrivé.
+
 ## La clé de signature Android
 
 Un paquet Android doit être signé, et toutes les versions doivent l'être avec la même clé : sans elle, aucune mise à jour ne pourra s'installer par-dessus une version existante. Ne jamais la perdre, ne jamais la mettre dans le projet.
