@@ -5,8 +5,9 @@
 // - Windows : « Bientôt disponible pour Windows. » sans bouton tant que la fiche ne l'annonce pas ; le bouton
 //   vers l'installateur dès qu'elle l'annonce.
 // - iPad (se dit Mac) : le message « n'existe pas » en avant, Android et Linux listés dessous.
-// - Fiche absente (404) ou cassée : « Téléchargements momentanément indisponibles. », aucun bouton de
-//   téléchargement, étapes toujours lisibles.
+// - Fiche absente (404), cassée ou qui ne vient jamais (serveur muet) : « Téléchargements momentanément
+//   indisponibles. », aucun bouton de téléchargement, étapes toujours lisibles.
+// - Tablette Android en paysage : le lien « anciens appareils » fait 44 px, moins que le bouton.
 // - Linux : trois boutons, .deb, .rpm, AppImage. Les empreintes des fichiers en bas de page.
 // - À 320, 412 et 1440 px : rien ne déborde de côté ; sur mobile (320, 412), chaque commande fait au moins 44 px
 //   de haut (sauf un lien dans un texte courant), pied commun compris ; captures site-telecharger-<largeur>.png.
@@ -49,7 +50,7 @@ const juge = creerJuge();
 const serveur = await demarrerServeurSite();
 const navigateur = await chromium.launch();
 
-// reponse : la fiche (objet), un code d'erreur (nombre) ou un texte cassé (chaîne).
+// reponse : la fiche (objet), un code d'erreur (nombre), un texte cassé (chaîne) ou 'jamais' (serveur muet).
 async function ouvrir({ ua, largeur = 412, hauteur = 915, reponse = FICHE, tactile = true }) {
   const contexte = await navigateur.newContext({
     viewport: { width: largeur, height: hauteur },
@@ -67,12 +68,14 @@ async function ouvrir({ ua, largeur = 412, hauteur = 915, reponse = FICHE, tacti
   await page.route(
     u => u.pathname === '/telechargements/versions.json',
     r =>
-      typeof reponse === 'number'
-        ? r.fulfill({ status: reponse, body: 'absent' })
-        : r.fulfill({
-            contentType: 'application/json',
-            body: typeof reponse === 'string' ? reponse : JSON.stringify(reponse),
-          }),
+      reponse === 'jamais'
+        ? undefined
+        : typeof reponse === 'number'
+          ? r.fulfill({ status: reponse, body: 'absent' })
+          : r.fulfill({
+              contentType: 'application/json',
+              body: typeof reponse === 'string' ? reponse : JSON.stringify(reponse),
+            }),
   );
   await page.goto(`${serveur.url}/telecharger/`);
   await page.waitForSelector('[data-telechargements] [data-appareil]');
@@ -136,6 +139,17 @@ try {
     await avec.contexte.close();
   }
 
+  // Tablette Android en paysage (au doigt) : le lien « anciens appareils » fait 44 px, moins que le bouton.
+  {
+    const { contexte, page } = await ouvrir({ ua: UA.android, largeur: 1280, hauteur: 800 });
+    const carte = page.locator('.appareil-en-avant');
+    const hb = (await carte.locator('a.bouton-principal[download]').boundingBox()).height;
+    const hd = (await carte.getByRole('link', { name: 'Télécharger la version pour anciens appareils' }).boundingBox())
+      .height;
+    juge.exige(hd >= 44 && hd < hb, `tablette en paysage : lien anciens appareils de ${hd} px (bouton ${hb} px)`);
+    await contexte.close();
+  }
+
   // iPad : rien à installer, le dire, et montrer les autres appareils.
   {
     const { contexte, page } = await ouvrir({ ua: UA.ipad, largeur: 820, hauteur: 1180 });
@@ -152,10 +166,10 @@ try {
     await contexte.close();
   }
 
-  // Fiche absente ou cassée : jamais de bouton vers un fichier inconnu.
-  for (const reponse of [404, '{ pas du json']) {
+  // Fiche absente, cassée ou qui ne vient jamais : jamais de bouton vers un fichier inconnu, ni de page vide.
+  for (const reponse of [404, '{ pas du json', 'jamais']) {
     const { contexte, page } = await ouvrir({ ua: UA.android, reponse });
-    const quoi = typeof reponse === 'number' ? 'fiche en 404' : 'fiche cassée';
+    const quoi = { 404: 'fiche en 404', jamais: 'serveur muet' }[reponse] ?? 'fiche cassée';
     juge.exige(
       await page.locator('.appareil-en-avant').getByText(INDISPONIBLE).isVisible(),
       `${quoi} : message absent`,

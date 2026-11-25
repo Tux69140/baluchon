@@ -123,12 +123,16 @@ export const ORDRE = ['android', 'linux', 'windows', 'apple'];
 
 /** L'appareil du visiteur (logique de Paré). Android avant Linux (son navigateur se dit aussi « Linux ») ; un
  *  iPad récent se dit Mac, ce qui revient au même ici : rien pour Apple ; un Chromebook se dit Linux mais
- *  n'installe pas nos paquets. */
-export function appareilDuNavigateur(ua = '', plateforme = '') {
+ *  n'installe pas nos paquets. Une tablette Android en mode « site pour ordinateur » se dit Linux : son
+ *  processeur ARM la trahit ; à défaut, un écran tactile empêche de la prendre pour un ordinateur Linux. */
+export function appareilDuNavigateur(ua = '', plateforme = '', pointsTactiles = 0) {
   if (/Android/i.test(ua)) return 'android';
   if (/iPhone|iPad|iPod|Macintosh/i.test(ua)) return 'apple';
   if (/Windows/i.test(ua)) return 'windows';
   if (/CrOS/i.test(ua)) return 'autre';
-  if (/Linux/i.test(ua) || /Linux/i.test(plateforme)) return 'linux';
+  if (/Linux/i.test(ua) || /Linux/i.test(plateforme)) {
+    if (/arm|aarch64/i.test(plateforme)) return 'android';
+    return pointsTactiles > 0 ? 'autre' : 'linux';
+  }
   return 'autre';
 }

@@ -49,6 +49,12 @@ test(`l'appareil se reconnaît au navigateur ; un iPad récent, qui se dit Mac, 
   assert.equal(appareilDuNavigateur('', 'Linux x86_64', 0), 'linux');
 });
 
+test(`une tablette Android en mode « site pour ordinateur », qui se dit Linux, n'est pas prise pour un ordinateur`, () => {
+  assert.equal(appareilDuNavigateur(UA.linux, 'Linux armv8l', 5), 'android');
+  assert.equal(appareilDuNavigateur(UA.linux, 'Linux aarch64', 0), 'android');
+  assert.equal(appareilDuNavigateur(UA.linux, 'Linux x86_64', 5), 'autre');
+});
+
 test(`un Chromebook, qui se dit Linux mais n'installe pas nos paquets, n'est mis en avant pour aucun appareil`, () => {
   assert.equal(appareilDuNavigateur(UA.chromebook, 'Linux x86_64', 0), 'autre');
 });
