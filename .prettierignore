@@ -4,6 +4,10 @@ docs/
 LICENSE
 pnpm-lock.yaml
 dist/
+dist-site/
+# Pied de site commun à mes sites : recopié tel quel de Paré, jamais reformaté.
+site/src/pied-de-site.js
+site/src/pied-de-site.css
 src-tauri/target/
 src-tauri/gen/
 src-tauri/icons/

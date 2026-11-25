@@ -1,0 +1,99 @@
+/* Le socle du site : jetons et polices de l'appli (docs/DESIGN.md), en clair seulement, comme la maquette
+   acceptée de l'accueil. Chaque page ajoute sa propre feuille. */
+@import '../../src/styles/polices.css';
+@import '../../src/styles/jetons.css';
+
+:root {
+  color-scheme: light;
+  --largeur-page: min(1120px, 100% - 40px);
+}
+* {
+  box-sizing: border-box;
+}
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100dvh;
+  margin: 0;
+  background: var(--fond);
+  color: var(--encre);
+  font:
+    18px/1.6 'Source Sans 3',
+    system-ui,
+    sans-serif;
+}
+body > main {
+  flex: 1 0 auto;
+  width: var(--largeur-page);
+  margin: 0 auto 72px;
+}
+h1,
+h2 {
+  font-family: Baumans, system-ui, sans-serif;
+  font-weight: 400;
+  line-height: 1.1;
+}
+h1 {
+  margin: 0 0 16px;
+  font-size: clamp(2.25rem, 6vw, 3.5rem);
+}
+a {
+  color: var(--info);
+}
+
+/* En-tête : le Baluchon et le nom ramènent à l'accueil ; « Télécharger » toujours à portée. */
+.entete {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  width: var(--largeur-page);
+  margin: 0 auto 40px;
+  padding: 16px 0;
+  border-bottom: 1px solid var(--separation);
+}
+.entete a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  color: var(--encre);
+  font-weight: 700;
+  text-decoration: none;
+}
+.entete-nom {
+  font-family: Baumans, system-ui, sans-serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+}
+.entete img {
+  width: 40px;
+  height: 40px;
+}
+
+/* Boutons : 44 px au moins, le principal au vert départ. */
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 10px 22px;
+  border: 2px solid var(--principal);
+  border-radius: 12px;
+  color: var(--principal);
+  font-weight: 700;
+  text-decoration: none;
+}
+.bouton-principal {
+  background: var(--principal);
+  color: var(--sur-principal);
+}
+.bouton-principal:hover {
+  background: var(--principal-survol);
+  border-color: var(--principal-survol);
+}
+:focus-visible {
+  outline: 3px solid var(--info);
+  outline-offset: 2px;
+}

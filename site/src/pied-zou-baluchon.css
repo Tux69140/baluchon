@@ -1,0 +1,12 @@
+/* Le pied de site aux couleurs de Zou Baluchon : nuit marine de l'appli (jetons.css, thème sombre), accent
+   tournesol de la bagagerie. */
+.pied {
+  --pied-fond: #162131;
+  --pied-bas: #0d1624;
+  --pied-texte: #f4f2ea;
+  --pied-doux: #b4bfce;
+  --pied-accent: #ffc93c;
+  --pied-titre: Baumans, system-ui, sans-serif;
+  --pied-corps: 'Source Sans 3', system-ui, sans-serif;
+  --pied-largeur: var(--largeur-page);
+}

@@ -3,7 +3,7 @@
 import { listerFichiers, lireTexte, ligneDe } from './fichiers.mjs';
 import { lireCode } from './litteraux.mjs';
 
-const DOSSIERS = ['src', 'scripts', 'tests'];
+const DOSSIERS = ['src', 'site', 'scripts', 'tests'];
 const EXTENSIONS = ['.js', '.mjs'];
 const DECLARATION = /\bexport\s+(?:async\s+)?(?:function\*?|const|let|var|class)\s+([\w$]+)/g;
 const LISTE_EXPORTEE = /\bexport\s*\{([^{}]*)\}/g;

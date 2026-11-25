@@ -1,0 +1,64 @@
+# Zou Baluchon — configuration de sécurité du site public (aucun PHP, aucun réseau tiers).
+
+RewriteEngine On
+
+# /.well-known/ (renouvellement du certificat SSL, défis ACME HTTP-01) reste joignable tel quel,
+# y compris en HTTP simple.
+RewriteRule ^\.well-known/ - [L]
+
+# Toujours chiffré (lignes recommandées par o2switch : le proxy signale HTTPS par X-Forwarded-Proto).
+RewriteCond %{HTTP:X-Forwarded-Proto} !https
+RewriteCond %{HTTPS} !on
+RewriteRule ^ https://zoubaluchon.biovibralyon.fr%{REQUEST_URI} [R=301,L]
+
+# Une seule adresse officielle.
+RewriteCond %{HTTP_HOST} !^zoubaluchon\.biovibralyon\.fr$ [NC]
+RewriteRule ^ https://zoubaluchon.biovibralyon.fr%{REQUEST_URI} [R=301,L]
+
+# Ne pas afficher le contenu d'un dossier en l'absence de page d'accueil.
+Options -Indexes
+
+# Refuser les fichiers cachés (dont le nom commence par un point), de configuration, journaux,
+# sauvegardes, bases, scripts, clés, cartes de source et tout .php (le site n'en contient aucun).
+# FilesMatch ne teste que le nom du fichier : les jetons de .well-known/acme-challenge/ restent servis.
+<FilesMatch "(?i)^(?:\.|.*\.(?:env|ini|log|sql|sqlite|sqlite3|bak|backup|old|orig|dist|sh|pem|key|map|php|phtml|phar|cgi|pl|py))$">
+    Require all denied
+</FilesMatch>
+
+# Paquets de l'appli : types reconnus, toujours téléchargés, jamais affichés.
+<IfModule mime_module>
+    AddType application/vnd.android.package-archive .apk
+    AddType application/vnd.debian.binary-package .deb
+    AddType application/x-rpm .rpm
+    AddType application/octet-stream .AppImage .exe
+</IfModule>
+
+<IfModule mod_headers.c>
+    # Le navigateur mémorise l'usage exclusif de HTTPS pendant un an.
+    Header always set Strict-Transport-Security "max-age=31536000"
+
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "DENY"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+    Header always set Cross-Origin-Opener-Policy "same-origin"
+    Header always set Permissions-Policy "accelerometer=(), camera=(), geolocation=(), gyroscope=(), magnetometer=(), microphone=(), payment=(), usb=()"
+
+    # Tout vient du site lui-même ; aucun formulaire. Le don est un simple lien vers PayPal.
+    Header always set Content-Security-Policy "default-src 'self'; base-uri 'self'; form-action 'none'; frame-ancestors 'none'; object-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'self'; upgrade-insecure-requests"
+
+    # Pages : toujours revalidées.
+    <FilesMatch "\.html$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+
+    # Fiche de version (page de téléchargement, recherche de mises à jour) : jamais servie périmée.
+    <FilesMatch "^versions\.json$">
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+
+    # Paquets : téléchargés, jamais servis depuis un cache périmé.
+    <FilesMatch "(?i)\.(?:apk|deb|rpm|appimage|exe)$">
+        Header set Content-Disposition "attachment"
+        Header set Cache-Control "no-cache"
+    </FilesMatch>
+</IfModule>

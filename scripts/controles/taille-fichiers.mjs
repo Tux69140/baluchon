@@ -9,7 +9,7 @@ export async function verifierTaille(racine) {
   const fautes = [];
   const fichiers = await listerFichiers(
     racine,
-    ['src', 'scripts', 'tests', 'src-tauri/src', 'src-tauri/migrations', 'index.html'],
+    ['src', 'site', 'scripts', 'tests', 'src-tauri/src', 'src-tauri/migrations', 'index.html'],
     EXTENSIONS,
   );
   for (const chemin of fichiers) {

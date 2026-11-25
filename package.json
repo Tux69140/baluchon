@@ -8,6 +8,8 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
+    "site": "vite build --config site/vite.config.js",
+    "site:dev": "vite --config site/vite.config.js",
     "tauri": "tauri",
     "icones": "node scripts/icones.mjs",
     "android:essai": "node scripts/android.mjs",

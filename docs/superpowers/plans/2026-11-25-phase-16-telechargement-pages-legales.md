@@ -49,7 +49,7 @@ avant tout).
 
 ---
 
-### Tâche 1 : squelette du site
+### Task 1 : squelette du site
 
 **Fichiers :**
 - Créer : `site/vite.config.js`, `site/public/.htaccess`, `site/src/site.css`, `site/src/pied-de-site.js`,
@@ -85,7 +85,7 @@ avant tout).
 - [ ] **Étape 6 :** `pnpm site` construit sans erreur ; `pnpm verif` vert.
 - [ ] **Étape 7 : commit** `feat(site): squelette du site, pied commun et .htaccess du serveur`.
 
-### Tâche 2 : appareils et fiche de version (données)
+### Task 2 : appareils et fiche de version (données)
 
 **Fichiers :**
 - Créer : `site/src/telechargements/appareils.js`, `site/src/telechargements/fiche.js`,
@@ -128,7 +128,7 @@ avant tout).
 - [ ] **Étape 4 :** les tests passent ; `pnpm verif` vert.
 - [ ] **Étape 5 : commit** `feat(site): appareils reconnus et fiche de version`.
 
-### Tâche 3 : page `/telecharger`
+### Task 3 : page `/telecharger`
 
 **Fichiers :**
 - Créer : `site/telecharger/index.html`, `site/src/telechargements/page.js`,
@@ -173,7 +173,7 @@ placés au choix du constructeur, sans rangs d'oignons (deux blocs voisins jamai
   déborde ou se chevauche.
 - [ ] **Étape 5 :** `pnpm verif` vert. **Commit** `feat(site): page de téléchargement`.
 
-### Tâche 4 : fiche de version fabriquée depuis `artifacts/`
+### Task 4 : fiche de version fabriquée depuis `artifacts/`
 
 **Fichiers :**
 - Créer : `scripts/paquets/fiche-version.mjs`, `tests/fiche-version.test.js`
@@ -195,7 +195,7 @@ placés au choix du constructeur, sans rangs d'oignons (deux blocs voisins jamai
 - [ ] **Étape 3 : écrire le script** (`node:crypto` `createHash('sha256')`).
 - [ ] **Étape 4 :** le test passe ; `pnpm verif` vert. **Commit** `feat(paquets): fiche de version des paquets`.
 
-### Tâche 5 : page « Notes de version »
+### Task 5 : page « Notes de version »
 
 **Fichiers :**
 - Créer : `site/notes-de-version.html`, `site/src/notes/notes.js` (données), `site/src/notes/page.js`,
@@ -217,7 +217,7 @@ placés au choix du constructeur, sans rangs d'oignons (deux blocs voisins jamai
 - [ ] **Étape 4 : écrire les données et la page.**
 - [ ] **Étape 5 :** les tests passent ; `pnpm verif` vert. **Commit** `feat(site): notes de version`.
 
-### Tâche 6 : mentions légales et conditions d'utilisation
+### Task 6 : mentions légales et conditions d'utilisation
 
 **Fichiers :**
 - Créer : `site/mentions-legales.html`, `site/conditions-utilisation.html`, `site/src/legal.css`,
@@ -240,7 +240,7 @@ composée au clic comme chez Attablés (`.email-link`, `data-user`, `data-domain
 - [ ] **Étape 4 :** le test passe ; `pnpm verif` vert. **Commit** `feat(site): mentions légales et conditions
   d'utilisation`.
 
-### Tâche 7 : confidentialité
+### Task 7 : confidentialité
 
 **Préalable :** le don et la recherche de mises à jour sont construits (conceptions à part). Sinon, s'arrêter
 et le dire au chef de projet : cette page décrit ce qu'ils font vraiment.

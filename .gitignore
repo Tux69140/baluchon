@@ -1,6 +1,7 @@
 # Dépendances et sorties de construction
 node_modules/
 dist/
+dist-site/
 src-tauri/target/
 
 # Projet Android généré par « tauri android init » : se régénère
