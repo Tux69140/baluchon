@@ -25,17 +25,17 @@
   },
   "devDependencies": {
     "@eslint/js": "^9.39.5",
-    "@tauri-apps/cli": "^2.12.1",
+    "@tauri-apps/cli": "^2.13.1",
     "eslint": "^9.39.5",
-    "globals": "^17.13.0",
+    "globals": "^17.15.1",
     "lightningcss": "^1.33.0",
-    "playwright": "1.62.1",
-    "prettier": "^3.9.9",
+    "playwright": "1.66.1",
+    "prettier": "^3.10.3",
     "vite": "^6.4.6"
   },
   "dependencies": {
     "@phosphor-icons/core": "2.1.1",
-    "@tauri-apps/api": "^2.12.1"
+    "@tauri-apps/api": "^2.13.0"
   },
   "packageManager": "pnpm@10.33.4",
   "pnpm": {
